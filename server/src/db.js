@@ -32,7 +32,7 @@ async function connect() {
   // Development: embedded Postgres, data kept on disk next to the server.
   const { PGlite } = await import('@electric-sql/pglite')
   const dir = process.env.PGLITE_DIR || path.join(root, '..', 'data', 'pglite')
-  mkdirSync(dir, { recursive: true })
+  if (!dir.startsWith('memory://')) mkdirSync(dir, { recursive: true })
   const lite = new PGlite(dir)
   return {
     query: (text, params) => lite.query(text, params),
