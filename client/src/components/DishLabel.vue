@@ -111,7 +111,7 @@ function add() {
   font-size: 1.35rem;
   text-transform: uppercase;
   color: var(--ultra);
-  line-height: 1.1;
+  line-height: 1.25;
 }
 .label__name a {
   text-decoration: none;
@@ -175,6 +175,9 @@ function add() {
   opacity: 0.6;
 }
 
+.label--hero .label__art {
+  aspect-ratio: 16 / 9;
+}
 .label--hero .label__name {
   font-size: clamp(1.8rem, 3vw, 2.6rem);
 }

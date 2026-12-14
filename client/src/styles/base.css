@@ -78,7 +78,7 @@ h2,
 h3 {
   font-family: var(--display);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.2;
   letter-spacing: 0.02em;
   text-wrap: balance;
   margin: 0;
@@ -132,7 +132,7 @@ textarea {
   white-space: nowrap;
 }
 
-/* Printed stock: the inside of a label or a reading sheet. */
+/* Printed stock: the inside of a label. */
 .paper {
   background: var(--paper);
   color: var(--ink);

@@ -49,6 +49,7 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
         </div>
         <div class="lid__lead">
           <DishLabel v-if="lead" :dish="lead" hero heading-level="h2" />
+          <p v-if="lead && site.contacts?.demo" class="lid__demo">{{ t('brand.demoNotice') }}</p>
           <div v-else class="lid__seal"><LindenSeal /></div>
         </div>
       </div>
@@ -77,7 +78,8 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
       </div>
     </section>
 
-    <section class="page sheet paper" aria-labelledby="how-title">
+    <section class="page sheet rule-frame" aria-labelledby="how-title">
+      <DecoCorners />
       <h2 id="how-title" class="section-title">{{ t('home.howTitle') }}</h2>
       <ol class="how">
         <li v-for="s in steps" :key="s">
@@ -125,7 +127,10 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
 .lid {
   position: relative;
   margin-top: var(--s5);
-  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  min-height: calc(100dvh - 68px - var(--s5));
+  display: grid;
+  grid-template-rows: 1fr auto;
   animation: lid 1.2s var(--ease-out) both;
 }
 @keyframes lid {
@@ -140,7 +145,7 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
 }
 .lid__brand {
   font-family: var(--display);
-  font-size: clamp(4.2rem, 13vw, 10.5rem);
+  font-size: clamp(4.2rem, 13vw, 7rem);
   line-height: 0.85;
   letter-spacing: 0.06em;
   color: var(--gold);
@@ -152,7 +157,7 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
   max-width: 18ch;
   font-size: clamp(1.7rem, 3.2vw, 2.6rem);
   text-transform: uppercase;
-  line-height: 1.1;
+  line-height: 1.2;
 }
 .lid__text {
   margin-top: var(--s4);
@@ -165,6 +170,11 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
   gap: var(--s3);
   margin-top: var(--s6);
 }
+.lid__demo {
+  margin-top: var(--s3);
+  font-size: 0.85rem;
+  color: var(--gold);
+}
 .lid__lead {
   transform: rotate(2deg);
 }
@@ -176,20 +186,20 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
 
 .compartments {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
   border: 1px solid var(--gold);
+  gap: 1px;
+  background: var(--gold);
 }
 .compartment {
   display: grid;
   gap: var(--s1);
   padding: var(--s4) var(--s5);
   text-decoration: none;
-  border-right: 1px solid var(--gold);
+  background: var(--ultra);
   transition: background-color 0.25s, color 0.25s;
-}
-.compartment:last-child {
-  border-right: 0;
 }
 .compartment:hover {
   background: var(--gold);
@@ -212,6 +222,7 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
 }
 .block__head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: end;
   gap: var(--s4);
@@ -227,17 +238,19 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-size: 0.85rem;
+  white-space: nowrap;
 }
 .block__more:hover {
   text-decoration: underline;
 }
 .shelf {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--s6) var(--s5);
 }
 
 .sheet {
+  position: relative;
   margin-top: var(--s9);
   padding: clamp(2rem, 5vw, 4rem);
 }
@@ -250,7 +263,7 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
 }
 .how li {
   padding: 0 var(--s5);
-  border-left: 1px solid var(--ultra);
+  border-left: 1px solid var(--gold);
 }
 .how li:first-child {
   padding-left: 0;
@@ -259,7 +272,7 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
 .how h3 {
   font-size: 1.3rem;
   text-transform: uppercase;
-  color: var(--ultra);
+  color: var(--gold);
   margin-bottom: var(--s2);
 }
 
@@ -360,6 +373,24 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
   .how li {
     padding-left: 0;
     border-left: 0;
+  }
+}
+@media (max-width: 720px) {
+  .compartments {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+  }
+  .compartment:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .compartment {
+    padding: var(--s3) var(--s4);
+  }
+  .compartment__name {
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
   }
 }
 </style>
