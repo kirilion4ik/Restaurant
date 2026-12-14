@@ -64,9 +64,9 @@ const settings = {
     },
     about_title: { lv: 'Par Liepu', ru: 'О Liepa', en: 'About Liepa' },
     about_text: {
-      lv: 'Demo restorāns. Šo tekstu nomaini administrācijas panelī.',
-      ru: 'Демо-ресторан. Замените этот текст в админ-панели.',
-      en: 'Demo restaurant. Replace this text in the admin panel.'
+      lv: 'Liepa ir izdomāts demo restorāns Rīgā. Ēdienkarte, cenas un adrese ir paraugs.',
+      ru: 'Liepa — вымышленный демо-ресторан в Риге. Меню, цены и адрес приведены для примера.',
+      en: 'Liepa is a fictional demo restaurant in Riga. The menu, prices and address are samples.'
     }
   }
 }
