@@ -1,0 +1,21 @@
+{
+  "name": "liepa-client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/golos-text": "^5.3.1",
+    "@fontsource/kelly-slab": "^5.3.1",
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.5.0",
+    "vue-router": "^5.7.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.3"
+  }
+}
