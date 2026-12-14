@@ -1,0 +1,513 @@
+{
+  "brand": {
+    "name": "Liepa",
+    "tagline": "Latviešu virtuve Rīgā",
+    "demoNotice": "Demo vietne: restorāns, ēdienkarte un cenas ir izdomātas."
+  },
+  "nav": {
+    "main": "Galvenā navigācija",
+    "menu": "Ēdienkarte",
+    "reserve": "Rezervēt galdiņu",
+    "about": "Par mums",
+    "contacts": "Kontakti",
+    "search": "Meklēt",
+    "account": "Mans konts",
+    "login": "Ieiet",
+    "language": "Valoda",
+    "openMenu": "Atvērt izvēlni",
+    "faq": "Biežāk uzdotie jautājumi",
+    "delivery": "Piegāde un apmaksa",
+    "returns": "Sūdzības un atmaksa",
+    "privacy": "Privātuma politika",
+    "terms": "Lietošanas noteikumi"
+  },
+  "common": {
+    "close": "Aizvērt",
+    "skip": "Pāriet uz saturu",
+    "save": "Saglabāt",
+    "saving": "Saglabā…",
+    "saved": "Saglabāts",
+    "cancel": "Atcelt",
+    "delete": "Dzēst",
+    "edit": "Labot",
+    "back": "Atpakaļ",
+    "yes": "Jā",
+    "no": "Nē",
+    "optional": "nav obligāts"
+  },
+  "state": {
+    "loading": "Ielādē…",
+    "error": "Neizdevās ielādēt. Pārbaudi savienojumu un mēģini vēlreiz.",
+    "retry": "Mēģināt vēlreiz",
+    "empty": "Šeit pagaidām nekā nav."
+  },
+  "seo": {
+    "description": "Liepa: latviešu virtuves restorāns Rīgā. Pasūti ēdienu līdzņemšanai vai ar piegādi, rezervē galdiņu tiešsaistē.",
+    "home": "",
+    "menu": "Ēdienkarte",
+    "search": "Meklēšana",
+    "cart": "Grozs",
+    "checkout": "Pasūtījuma noformēšana",
+    "reserve": "Galdiņa rezervācija",
+    "about": "Par mums",
+    "contacts": "Kontakti",
+    "faq": "Biežāk uzdotie jautājumi",
+    "delivery": "Piegāde un apmaksa",
+    "returns": "Sūdzības un atmaksa",
+    "privacy": "Privātuma politika",
+    "terms": "Lietošanas noteikumi",
+    "login": "Ieiet",
+    "register": "Reģistrēties",
+    "account": "Mans konts",
+    "orders": "Pasūtījumu vēsture",
+    "admin": "Administrācija",
+    "notFound": "Lapa nav atrasta"
+  },
+  "home": {
+    "orderCta": "Pasūtīt",
+    "reserveCta": "Rezervēt galdiņu",
+    "categories": "Ēdienkartes sadaļas",
+    "dishCount": "nav ēdienu | {n} ēdiens | {n} ēdieni",
+    "featured": "Šodien iesakām",
+    "fullMenu": "Visa ēdienkarte",
+    "howTitle": "Kā tas strādā",
+    "how": {
+      "order": { "title": "Izvēlies", "text": "Pievieno ēdienus grozam tieši no ēdienkartes." },
+      "delivery": { "title": "Saņem", "text": "Paņem pats restorānā vai pasūti kurjeru pa Rīgu." },
+      "reserve": { "title": "Rezervē", "text": "Izvēlies datumu, laiku un viesu skaitu, un mēs apstiprināsim." },
+      "allergens": { "title": "Zini sastāvu", "text": "Katram ēdienam norādīts svars un alergēni." }
+    },
+    "aboutMore": "Vairāk par mums",
+    "gallery": "Mūsu ēdieni",
+    "visit": "Gaidām ciemos"
+  },
+  "contacts": {
+    "title": "Kontakti",
+    "address": "Adrese",
+    "hours": "Darba laiks",
+    "phone": "Tālrunis",
+    "email": "E-pasts",
+    "map": "Atvērt kartē",
+    "write": "Raksti mums",
+    "call": "Zvani mums"
+  },
+  "dish": {
+    "add": "Grozā",
+    "addN": "Pievienot grozam",
+    "added": "Pievienots grozam",
+    "unavailable": "Pašlaik nav pieejams",
+    "available": "Pieejams",
+    "vegetarian": "Veģetārs",
+    "sku": "Kods",
+    "weight": "Porcija",
+    "allergens": "Alergēni",
+    "noAllergens": "Nav norādītu alergēnu",
+    "related": "No tās pašas sadaļas",
+    "quantity": "Daudzums",
+    "backToMenu": "Atpakaļ uz ēdienkarti",
+    "notFound": "Šāds ēdiens nav atrasts. Varbūt tas ir izņemts no ēdienkartes."
+  },
+  "allergens": {
+    "gluten": "Glutēns",
+    "milk": "Piens",
+    "egg": "Olas",
+    "fish": "Zivis",
+    "nuts": "Rieksti",
+    "soy": "Soja",
+    "celery": "Selerijas",
+    "mustard": "Sinepes",
+    "sesame": "Sezams",
+    "crustaceans": "Vēžveidīgie"
+  },
+  "menu": {
+    "title": "Ēdienkarte",
+    "all": "Viss",
+    "sort": "Kārtot",
+    "sortMenu": "Kā ēdienkartē",
+    "sortPriceAsc": "Lētākie vispirms",
+    "sortPriceDesc": "Dārgākie vispirms",
+    "vegetarian": "Tikai veģetārie",
+    "empty": "Šajā sadaļā ar izvēlētajiem filtriem ēdienu nav.",
+    "resetFilters": "Notīrīt filtrus",
+    "filters": "Filtri"
+  },
+  "search": {
+    "placeholder": "Ēdiens, sastāvdaļa vai kods",
+    "submit": "Meklēt",
+    "title": "Meklēšana",
+    "resultsFor": "Rezultāti: “{q}”",
+    "found": "nekas nav atrasts | atrasts {n} ēdiens | atrasti {n} ēdieni",
+    "empty": "Nekas neatbilst “{q}”. Pamēģini citu vārdu vai apskati visu ēdienkarti.",
+    "prompt": "Ievadi ēdiena nosaukumu vai sastāvdaļu."
+  },
+  "cart": {
+    "title": "Grozs",
+    "empty": "Grozs ir tukšs. Izvēlies kaut ko no ēdienkartes.",
+    "subtotal": "Starpsumma",
+    "checkout": "Noformēt pasūtījumu",
+    "open": "Atvērt grozu",
+    "remove": "Izņemt {name}",
+    "decrease": "Mazāk",
+    "increase": "Vairāk",
+    "continue": "Turpināt izvēli",
+    "removedNotice": "Daži ēdieni vairs nav pieejami un ir izņemti no groza: {names}.",
+    "dish": "Ēdiens",
+    "price": "Cena",
+    "sum": "Summa",
+    "deliveryNote": "Piegādes cena tiks pieskaitīta noformēšanas laikā."
+  },
+  "checkout": {
+    "title": "Pasūtījuma noformēšana",
+    "steps": {
+      "contact": "Kontaktinformācija",
+      "delivery": "Saņemšana",
+      "payment": "Apmaksa",
+      "confirm": "Apstiprinājums"
+    },
+    "firstName": "Vārds",
+    "lastName": "Uzvārds",
+    "phone": "Tālrunis",
+    "email": "E-pasts",
+    "address": "Piegādes adrese",
+    "addressHint": "Iela, māja, dzīvoklis, pilsēta",
+    "savedAddress": "Saglabātā adrese",
+    "comment": "Komentārs pasūtījumam",
+    "commentPlaceholder": "Piemēram, durvju kods vai vēlamais laiks",
+    "summary": "Tavs pasūtījums",
+    "subtotal": "Ēdieni",
+    "deliveryPrice": "Piegāde",
+    "total": "Kopā",
+    "free": "bez maksas",
+    "place": "Apstiprināt pasūtījumu",
+    "placing": "Sūta…",
+    "minOrder": "Minimālā pasūtījuma summa piegādei ir {sum}.",
+    "paymentNote": "Tiešsaistes maksājumi vēl nav pieslēgti. Samaksā, saņemot pasūtījumu.",
+    "loginHint": "Ienāc kontā, lai pasūtījums parādītos tavā vēsturē.",
+    "emptyCart": "Grozs ir tukšs, nav ko noformēt.",
+    "agree": "Apstiprinot pasūtījumu, tu piekrīti {terms} un {privacy}.",
+    "termsLink": "lietošanas noteikumiem",
+    "privacyLink": "privātuma politikai",
+    "errors": {
+      "invalid_field": "Pārbaudi iezīmētos laukus.",
+      "dish_unavailable": "Daži ēdieni vairs nav pieejami. Grozs ir atjaunots, pārbaudi to.",
+      "below_min_order": "Pasūtījuma summa ir zem piegādes minimuma.",
+      "payment_not_configured": "Šis apmaksas veids vēl nav pieejams.",
+      "too_many_requests": "Pārāk daudz mēģinājumu. Pagaidi dažas minūtes.",
+      "network": "Nav savienojuma ar serveri. Pārbaudi internetu un mēģini vēlreiz.",
+      "server_error": "Servera kļūda. Pasūtījums nav nosūtīts, mēģini vēlreiz."
+    }
+  },
+  "fields": {
+    "required": "Aizpildi šo lauku.",
+    "email": "Ievadi derīgu e-pasta adresi.",
+    "phone": "Ievadi tālruni, piemēram +371 20000000.",
+    "password": "Parolei jābūt vismaz 8 rakstzīmes garai.",
+    "invalid": "Pārbaudi šo lauku."
+  },
+  "orderConfirmed": {
+    "title": "Paldies! Pasūtījums saņemts",
+    "text": "Mēs sazināsimies, lai apstiprinātu pasūtījumu. Statusu redzēsi savā kontā.",
+    "number": "Pasūtījuma nr.",
+    "total": "Kopā",
+    "toMenu": "Uz ēdienkarti",
+    "toAccount": "Mani pasūtījumi"
+  },
+  "status": {
+    "pending": "Gaida apstiprinājumu",
+    "confirmed": "Apstiprināts",
+    "processing": "Tiek gatavots",
+    "shipped": "Ceļā",
+    "completed": "Izpildīts",
+    "cancelled": "Atcelts"
+  },
+  "reserve": {
+    "title": "Galdiņa rezervācija",
+    "intro": "Izvēlies datumu, laiku un viesu skaitu. Rezervācija kļūst spēkā, kad to apstiprinām.",
+    "name": "Vārds",
+    "phone": "Tālrunis",
+    "email": "E-pasts",
+    "guests": "Viesu skaits",
+    "date": "Datums",
+    "time": "Laiks",
+    "comment": "Vēlējumi",
+    "commentPlaceholder": "Piemēram, bērnu krēsliņš vai svētki",
+    "submit": "Rezervēt",
+    "sending": "Sūta…",
+    "success": "Rezervācija nosūtīta",
+    "successText": "{guests} viesi, {when}. Mēs sazināsimies, lai apstiprinātu.",
+    "again": "Vēl viena rezervācija",
+    "hoursNote": "Rezervējam no 12:00 līdz 21:30, ne vēlāk kā 60 dienas uz priekšu.",
+    "errors": {
+      "invalid_field": "Pārbaudi laukus. Laikam jābūt nākotnē un darba laikā.",
+      "too_many_requests": "Pārāk daudz mēģinājumu. Pagaidi dažas minūtes.",
+      "network": "Nav savienojuma ar serveri.",
+      "server_error": "Servera kļūda, mēģini vēlreiz."
+    }
+  },
+  "about": {
+    "title": "Par mums",
+    "demo": "Šī ir demo lapa. Restorāna stāstu un fotogrāfijas pievieno administrācijas panelī."
+  },
+  "faq": {
+    "title": "Biežāk uzdotie jautājumi",
+    "items": [
+      { "q": "Kā pasūtīt ēdienu?", "a": "Atver ēdienkarti, pievieno ēdienus grozam un noformē pasūtījumu. Konts nav obligāts." },
+      { "q": "Vai varu saņemt pasūtījumu pats?", "a": "Jā. Noformēšanas laikā izvēlies saņemšanu restorānā." },
+      { "q": "Cik maksā piegāde?", "a": "Piegādes cena un minimālā summa ir redzamas noformēšanas laikā pie piegādes veida." },
+      { "q": "Kā samaksāt?", "a": "Pašlaik maksā, saņemot pasūtījumu: ar karti vai skaidrā naudā." },
+      { "q": "Kā rezervēt galdiņu?", "a": "Atver lapu “Rezervēt galdiņu”, izvēlies datumu, laiku un viesu skaitu. Mēs apstiprināsim rezervāciju." },
+      { "q": "Kur redzēt alergēnus?", "a": "Katra ēdiena lapā ir norādīti alergēni. Ja šaubies, piezvani mums." }
+    ]
+  },
+  "pages": {
+    "templateNote": "Paraugteksts. Pirms palaišanas to jāpārbauda juristam un jāpapildina ar restorāna rekvizītiem.",
+    "delivery": {
+      "title": "Piegāde un apmaksa",
+      "sections": [
+        { "h": "Saņemšana restorānā", "p": "Pasūtījumu vari paņemt restorānā darba laikā. Mēs sazināsimies, kad tas būs gatavs." },
+        { "h": "Kurjera piegāde", "p": "Piegādājam Rīgā. Piegādes cena un minimālā pasūtījuma summa ir redzama noformēšanas laikā un var mainīties." },
+        { "h": "Apmaksa", "p": "Pašlaik maksā, saņemot pasūtījumu: ar karti vai skaidrā naudā. Tiešsaistes apmaksa tiks pievienota vēlāk." }
+      ]
+    },
+    "returns": {
+      "title": "Sūdzības un atmaksa",
+      "sections": [
+        { "h": "Ja kaut kas nav kārtībā", "p": "Ja pasūtījumā trūkst ēdiena vai tas neatbilst aprakstam, sazinies ar mums tajā pašā dienā pa tālruni vai e-pastu." },
+        { "h": "Kā izskatām", "p": "Mēs izskatīsim sūdzību un piedāvāsim ēdiena nomaiņu vai naudas atmaksu par attiecīgo pozīciju." },
+        { "h": "Pārtikas preces", "p": "Gatavi ēdieni nav atgriežami, ja tie atbilst pasūtījumam, jo tās ir ātrbojīgas preces." }
+      ]
+    },
+    "privacy": {
+      "title": "Privātuma politika",
+      "sections": [
+        { "h": "Kādus datus apstrādājam", "p": "Vārdu, uzvārdu, tālruni, e-pastu un piegādes adresi, ko norādi pasūtījumā, rezervācijā vai kontā." },
+        { "h": "Kāpēc", "p": "Lai izpildītu pasūtījumu vai rezervāciju un sazinātos ar tevi par to. Datus nepārdodam un nenododam trešajām personām mārketingam." },
+        { "h": "Cik ilgi glabājam", "p": "Pasūtījumu datus glabājam tik ilgi, cik to prasa grāmatvedības likumi. Kontu vari lūgt dzēst jebkurā laikā." },
+        { "h": "Sīkdatnes", "p": "Izmantojam tikai nepieciešamo sīkdatni, lai tu paliktu kontā, un pārlūka atmiņu groza saglabāšanai." },
+        { "h": "Tavas tiesības", "p": "Saskaņā ar VDAR tu vari pieprasīt piekļuvi saviem datiem, to labošanu vai dzēšanu. Raksti mums uz e-pastu, kas norādīts kontaktos." }
+      ]
+    },
+    "terms": {
+      "title": "Lietošanas noteikumi",
+      "sections": [
+        { "h": "Pasūtījums", "p": "Pasūtījums ir saistošs, kad restorāns to apstiprina. Mēs varam sazināties, ja kāds ēdiens nav pieejams." },
+        { "h": "Cenas", "p": "Cenas ir norādītas eiro ēdienkartē pasūtījuma brīdī. Piegādes cena tiek pieskaitīta atsevišķi." },
+        { "h": "Rezervācijas", "p": "Rezervācija ir spēkā pēc apstiprinājuma. Ja nevari ierasties, lūdzu, paziņo mums." },
+        { "h": "Konts", "p": "Tu esi atbildīgs par savas paroles drošību. Mēs varam bloķēt kontu, ja tas tiek izmantots ļaunprātīgi." }
+      ]
+    }
+  },
+  "auth": {
+    "loginTitle": "Ieiet kontā",
+    "registerTitle": "Izveidot kontu",
+    "email": "E-pasts",
+    "password": "Parole",
+    "passwordHint": "Vismaz 8 rakstzīmes",
+    "firstName": "Vārds",
+    "lastName": "Uzvārds",
+    "phone": "Tālrunis",
+    "submitLogin": "Ieiet",
+    "submitRegister": "Reģistrēties",
+    "noAccount": "Nav konta?",
+    "haveAccount": "Jau ir konts?",
+    "why": "Kontā redzēsi pasūtījumu un rezervāciju vēsturi, un grozs saglabāsies visās ierīcēs.",
+    "errors": {
+      "invalid_credentials": "Nepareizs e-pasts vai parole.",
+      "email_taken": "Konts ar šo e-pastu jau eksistē. Mēģini ieiet.",
+      "invalid_field": "Pārbaudi iezīmētos laukus.",
+      "too_many_requests": "Pārāk daudz mēģinājumu. Pagaidi 15 minūtes.",
+      "network": "Nav savienojuma ar serveri.",
+      "server_error": "Servera kļūda, mēģini vēlreiz."
+    }
+  },
+  "account": {
+    "title": "Mans konts",
+    "hello": "Sveiks, {name}!",
+    "profile": "Profils",
+    "orders": "Pēdējie pasūtījumi",
+    "reservations": "Rezervācijas",
+    "addresses": "Adreses",
+    "addAddress": "Pievienot adresi",
+    "street": "Iela, māja, dzīvoklis",
+    "city": "Pilsēta",
+    "postal": "Pasta indekss",
+    "default": "Galvenā",
+    "logout": "Iziet",
+    "noOrders": "Tev vēl nav pasūtījumu.",
+    "noReservations": "Tev vēl nav rezervāciju.",
+    "noAddresses": "Saglabātu adrešu nav.",
+    "allOrders": "Visi pasūtījumi",
+    "admin": "Administrācijas panelis",
+    "guests": "viesi: {n}"
+  },
+  "orders": {
+    "title": "Pasūtījumu vēsture",
+    "number": "Nr. {id}",
+    "total": "Kopā",
+    "empty": "Pasūtījumu vēl nav.",
+    "pickup": "Saņemšana restorānā",
+    "courier": "Piegāde"
+  },
+  "notFound": {
+    "title": "Šī lapa nav ēdienkartē",
+    "text": "Saite ir novecojusi vai lapa ir pārvietota.",
+    "home": "Uz sākumu",
+    "menu": "Atvērt ēdienkarti"
+  },
+  "footer": {
+    "restaurant": "Restorāns",
+    "info": "Informācija"
+  },
+  "lang": {
+    "lv": "Latviski",
+    "ru": "Krieviski",
+    "en": "Angliski"
+  },
+  "admin": {
+    "title": "Administrācija",
+    "toSite": "Uz vietni",
+    "nav": {
+      "dashboard": "Pārskats",
+      "dishes": "Ēdieni",
+      "categories": "Sadaļas",
+      "orders": "Pasūtījumi",
+      "reservations": "Rezervācijas",
+      "customers": "Klienti",
+      "content": "Saturs un kontakti",
+      "methods": "Piegāde un apmaksa"
+    },
+    "dashboard": {
+      "orders": "Pasūtījumi kopā",
+      "revenue": "Pasūtījumu summa",
+      "revenueNote": "bez atceltajiem",
+      "dishes": "Ēdieni",
+      "pending": "Gaida apstiprinājumu",
+      "pendingReservations": "Jaunas rezervācijas",
+      "latest": "Jaunākie pasūtījumi",
+      "popular": "Populārākie ēdieni",
+      "sold": "pārdoti: {n}",
+      "none": "Datu vēl nav."
+    },
+    "dishes": {
+      "title": "Ēdieni",
+      "new": "Jauns ēdiens",
+      "name": "Nosaukums",
+      "description": "Apraksts",
+      "category": "Sadaļa",
+      "price": "Cena, €",
+      "available": "Pieejams",
+      "featured": "Ieteikts sākumlapā",
+      "vegetarian": "Veģetārs",
+      "sku": "Kods",
+      "slug": "Adrese (slug)",
+      "slugHint": "Tikai mazie latīņu burti, cipari un domuzīmes",
+      "weight": "Svars, g",
+      "sort": "Kārtas nr.",
+      "allergens": "Alergēni",
+      "images": "Fotogrāfijas",
+      "upload": "Augšupielādēt foto",
+      "uploading": "Augšupielādē…",
+      "uploadHint": "JPG, PNG vai WebP līdz 5 MB",
+      "saveFirst": "Saglabā ēdienu, lai pievienotu fotogrāfijas.",
+      "deleteConfirm": "Dzēst ēdienu “{name}”? Pasūtījumu vēsture saglabāsies.",
+      "deleteImage": "Dzēst foto",
+      "filter": "Meklēt pēc nosaukuma vai koda",
+      "priceSaved": "Cena saglabāta",
+      "created": "Ēdiens izveidots"
+    },
+    "categories": {
+      "title": "Sadaļas",
+      "new": "Jauna sadaļa",
+      "name": "Nosaukums",
+      "description": "Apraksts",
+      "slug": "Adrese (slug)",
+      "active": "Redzama vietnē",
+      "sort": "Kārtas nr.",
+      "dishes": "Ēdieni",
+      "deleteConfirm": "Dzēst sadaļu “{name}”?"
+    },
+    "orders": {
+      "title": "Pasūtījumi",
+      "all": "Visi",
+      "customer": "Klients",
+      "status": "Statuss",
+      "total": "Kopā",
+      "date": "Datums",
+      "delivery": "Saņemšana",
+      "payment": "Apmaksa",
+      "address": "Adrese",
+      "comment": "Komentārs",
+      "items": "Pozīcijas",
+      "unit": "Cena",
+      "qty": "Daudz.",
+      "sum": "Summa",
+      "subtotal": "Ēdieni",
+      "deliveryPrice": "Piegāde",
+      "changeStatus": "Mainīt statusu",
+      "statusSaved": "Statuss saglabāts",
+      "registered": "Reģistrēts klients",
+      "guest": "Viesis",
+      "prev": "Iepriekšējā",
+      "next": "Nākamā",
+      "pageOf": "{page}. lapa no {pages}",
+      "none": "Pasūtījumu nav."
+    },
+    "reservations": {
+      "title": "Rezervācijas",
+      "upcoming": "Gaidāmās",
+      "past": "Pagājušās",
+      "when": "Laiks",
+      "guests": "Viesi",
+      "contact": "Kontakts",
+      "none": "Rezervāciju nav."
+    },
+    "customers": {
+      "title": "Klienti",
+      "name": "Vārds",
+      "email": "E-pasts",
+      "phone": "Tālrunis",
+      "orders": "Pasūtījumi",
+      "spent": "Iztērēts",
+      "since": "Reģistrējies",
+      "addresses": "Adreses",
+      "admin": "administrators",
+      "none": "Klientu vēl nav."
+    },
+    "content": {
+      "title": "Saturs un kontakti",
+      "home": "Sākumlapa",
+      "heroTitle": "Galvenais virsraksts",
+      "heroText": "Teksts zem virsraksta",
+      "aboutTitle": "Bloka “Par mums” virsraksts",
+      "aboutText": "Teksts par restorānu",
+      "contacts": "Kontaktinformācija",
+      "name": "Restorāna nosaukums",
+      "address": "Adrese",
+      "phone": "Tālrunis",
+      "email": "E-pasts",
+      "hours": "Darba laiks",
+      "mapUrl": "Saite uz karti (https://…)",
+      "demo": "Rādīt demo paziņojumu kājenē"
+    },
+    "methods": {
+      "title": "Piegāde un apmaksa",
+      "delivery": "Piegādes veidi",
+      "payment": "Apmaksas veidi",
+      "name": "Nosaukums",
+      "price": "Cena, €",
+      "minOrder": "Minimālā summa, €",
+      "active": "Aktīvs",
+      "integration": "Nepieciešama integrācija ar maksājumu sniedzēju. Kamēr tā nav pieslēgta, šo veidu nevar ieslēgt."
+    },
+    "errors": {
+      "duplicate": "Tāda adrese vai kods jau ir aizņemts.",
+      "in_use": "Nevar dzēst: sadaļā ir ēdieni.",
+      "invalid_field": "Pārbaudi laukus.",
+      "invalid_image": "Fails nav derīgs JPG, PNG vai WebP attēls.",
+      "too_large": "Fails ir lielāks par 5 MB.",
+      "integration_required": "Šim apmaksas veidam vispirms jāpieslēdz integrācija.",
+      "server_error": "Servera kļūda, mēģini vēlreiz.",
+      "network": "Nav savienojuma ar serveri."
+    }
+  }
+}
