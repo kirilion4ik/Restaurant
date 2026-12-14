@@ -7,3 +7,5 @@ server/uploads/*
 .impeccable/live/
 .impeccable/config.local.json
 *.log
+.impeccable/decision.json
+.impeccable/review/
