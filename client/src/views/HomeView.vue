@@ -49,6 +49,7 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
         </div>
         <div class="lid__lead">
           <DishLabel v-if="lead" :dish="lead" hero heading-level="h2" />
+          <p v-if="lead && site.contacts?.demo" class="lid__demo">{{ t('brand.demoNotice') }}</p>
           <div v-else class="lid__seal"><LindenSeal /></div>
         </div>
       </div>
@@ -165,6 +166,11 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
   gap: var(--s3);
   margin-top: var(--s6);
 }
+.lid__demo {
+  margin-top: var(--s3);
+  font-size: 0.82rem;
+  color: var(--gold);
+}
 .lid__lead {
   transform: rotate(2deg);
 }
@@ -233,7 +239,7 @@ const steps = ['order', 'delivery', 'reserve', 'allergens']
 }
 .shelf {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--s6) var(--s5);
 }
 
