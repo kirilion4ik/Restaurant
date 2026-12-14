@@ -2,48 +2,46 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { i18n, LOCALES } from './i18n.js'
 import { auth, loadMe } from './store/auth.js'
 
-const view = (name) => () => import(`./views/${name}.vue`)
-const admin = (name) => () => import(`./views/admin/${name}.vue`)
 
 const routes = [
-  { path: '', name: 'home', component: view('HomeView'), meta: { title: 'seo.home' } },
-  { path: 'menu/:category?', name: 'menu', component: view('MenuView'), meta: { title: 'seo.menu' } },
-  { path: 'dish/:slug', name: 'dish', component: view('DishView'), meta: { title: 'seo.menu' } },
-  { path: 'search', name: 'search', component: view('SearchView'), meta: { title: 'seo.search' } },
-  { path: 'cart', name: 'cart', component: view('CartView'), meta: { title: 'seo.cart' } },
-  { path: 'checkout', name: 'checkout', component: view('CheckoutView'), meta: { title: 'seo.checkout' } },
-  { path: 'order-confirmed', name: 'order-confirmed', component: view('OrderConfirmedView'), meta: { title: 'seo.checkout' } },
-  { path: 'reserve', name: 'reserve', component: view('ReserveView'), meta: { title: 'seo.reserve' } },
-  { path: 'about', name: 'about', component: view('AboutView'), meta: { title: 'seo.about' } },
-  { path: 'contacts', name: 'contacts', component: view('ContactsView'), meta: { title: 'seo.contacts' } },
-  { path: 'faq', name: 'faq', component: view('FaqView'), meta: { title: 'seo.faq' } },
-  { path: 'delivery', name: 'delivery', component: view('TextPageView'), props: { page: 'delivery' }, meta: { title: 'seo.delivery' } },
-  { path: 'returns', name: 'returns', component: view('TextPageView'), props: { page: 'returns' }, meta: { title: 'seo.returns' } },
-  { path: 'privacy', name: 'privacy', component: view('TextPageView'), props: { page: 'privacy' }, meta: { title: 'seo.privacy' } },
-  { path: 'terms', name: 'terms', component: view('TextPageView'), props: { page: 'terms' }, meta: { title: 'seo.terms' } },
-  { path: 'login', name: 'login', component: view('AuthView'), props: { mode: 'login' }, meta: { title: 'seo.login' } },
-  { path: 'register', name: 'register', component: view('AuthView'), props: { mode: 'register' }, meta: { title: 'seo.register' } },
-  { path: 'account', name: 'account', component: view('AccountView'), meta: { title: 'seo.account', auth: true } },
-  { path: 'account/orders', name: 'orders', component: view('OrdersView'), meta: { title: 'seo.orders', auth: true } },
+  { path: '', name: 'home', component: () => import('./views/HomeView.vue'), meta: { title: 'seo.home' } },
+  { path: 'menu/:category?', name: 'menu', component: () => import('./views/MenuView.vue'), meta: { title: 'seo.menu' } },
+  { path: 'dish/:slug', name: 'dish', component: () => import('./views/DishView.vue'), meta: { title: 'seo.menu' } },
+  { path: 'search', name: 'search', component: () => import('./views/SearchView.vue'), meta: { title: 'seo.search' } },
+  { path: 'cart', name: 'cart', component: () => import('./views/CartView.vue'), meta: { title: 'seo.cart' } },
+  { path: 'checkout', name: 'checkout', component: () => import('./views/CheckoutView.vue'), meta: { title: 'seo.checkout' } },
+  { path: 'order-confirmed', name: 'order-confirmed', component: () => import('./views/OrderConfirmedView.vue'), meta: { title: 'orderConfirmed.title', noindex: true } },
+  { path: 'reserve', name: 'reserve', component: () => import('./views/ReserveView.vue'), meta: { title: 'seo.reserve' } },
+  { path: 'about', name: 'about', component: () => import('./views/AboutView.vue'), meta: { title: 'seo.about' } },
+  { path: 'contacts', name: 'contacts', component: () => import('./views/ContactsView.vue'), meta: { title: 'seo.contacts' } },
+  { path: 'faq', name: 'faq', component: () => import('./views/FaqView.vue'), meta: { title: 'seo.faq' } },
+  { path: 'delivery', name: 'delivery', component: () => import('./views/TextPageView.vue'), props: { page: 'delivery' }, meta: { title: 'seo.delivery' } },
+  { path: 'returns', name: 'returns', component: () => import('./views/TextPageView.vue'), props: { page: 'returns' }, meta: { title: 'seo.returns' } },
+  { path: 'privacy', name: 'privacy', component: () => import('./views/TextPageView.vue'), props: { page: 'privacy' }, meta: { title: 'seo.privacy' } },
+  { path: 'terms', name: 'terms', component: () => import('./views/TextPageView.vue'), props: { page: 'terms' }, meta: { title: 'seo.terms' } },
+  { path: 'login', name: 'login', component: () => import('./views/AuthView.vue'), props: { mode: 'login' }, meta: { title: 'seo.login' } },
+  { path: 'register', name: 'register', component: () => import('./views/AuthView.vue'), props: { mode: 'register' }, meta: { title: 'seo.register' } },
+  { path: 'account', name: 'account', component: () => import('./views/AccountView.vue'), meta: { title: 'seo.account', auth: true } },
+  { path: 'account/orders', name: 'orders', component: () => import('./views/OrdersView.vue'), meta: { title: 'seo.orders', auth: true } },
   {
     path: 'admin',
-    component: admin('AdminLayout'),
+    component: () => import('./views/admin/AdminLayout.vue'),
     meta: { admin: true, title: 'seo.admin', noindex: true },
     children: [
-      { path: '', name: 'admin', component: admin('DashboardView') },
-      { path: 'dishes', name: 'admin-dishes', component: admin('DishesView') },
-      { path: 'dishes/:id', name: 'admin-dish', component: admin('DishEditView') },
-      { path: 'categories', name: 'admin-categories', component: admin('CategoriesView') },
-      { path: 'orders', name: 'admin-orders', component: admin('OrdersView') },
-      { path: 'orders/:id', name: 'admin-order', component: admin('OrderView') },
-      { path: 'reservations', name: 'admin-reservations', component: admin('ReservationsView') },
-      { path: 'customers', name: 'admin-customers', component: admin('CustomersView') },
-      { path: 'customers/:id', name: 'admin-customer', component: admin('CustomerView') },
-      { path: 'content', name: 'admin-content', component: admin('ContentView') },
-      { path: 'methods', name: 'admin-methods', component: admin('MethodsView') }
+      { path: '', name: 'admin', component: () => import('./views/admin/DashboardView.vue') },
+      { path: 'dishes', name: 'admin-dishes', component: () => import('./views/admin/DishesView.vue') },
+      { path: 'dishes/:id', name: 'admin-dish', component: () => import('./views/admin/DishEditView.vue') },
+      { path: 'categories', name: 'admin-categories', component: () => import('./views/admin/CategoriesView.vue') },
+      { path: 'orders', name: 'admin-orders', component: () => import('./views/admin/OrdersView.vue') },
+      { path: 'orders/:id', name: 'admin-order', component: () => import('./views/admin/OrderView.vue') },
+      { path: 'reservations', name: 'admin-reservations', component: () => import('./views/admin/ReservationsView.vue') },
+      { path: 'customers', name: 'admin-customers', component: () => import('./views/admin/CustomersView.vue') },
+      { path: 'customers/:id', name: 'admin-customer', component: () => import('./views/admin/CustomerView.vue') },
+      { path: 'content', name: 'admin-content', component: () => import('./views/admin/ContentView.vue') },
+      { path: 'methods', name: 'admin-methods', component: () => import('./views/admin/MethodsView.vue') }
     ]
   },
-  { path: ':pathMatch(.*)*', name: 'not-found', component: view('NotFoundView'), meta: { title: 'seo.notFound', noindex: true } }
+  { path: ':pathMatch(.*)*', name: 'not-found', component: () => import('./views/NotFoundView.vue'), meta: { title: 'seo.notFound', noindex: true } }
 ]
 
 function preferredLocale() {
