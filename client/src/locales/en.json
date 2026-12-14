@@ -1,0 +1,513 @@
+{
+  "brand": {
+    "name": "Liepa",
+    "tagline": "Latvian kitchen in Riga",
+    "demoNotice": "Demo site: the restaurant, menu and prices are fictional."
+  },
+  "nav": {
+    "main": "Main navigation",
+    "menu": "Menu",
+    "reserve": "Book a table",
+    "about": "About",
+    "contacts": "Contacts",
+    "search": "Search",
+    "account": "My account",
+    "login": "Sign in",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "faq": "FAQ",
+    "delivery": "Delivery and payment",
+    "returns": "Complaints and refunds",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use"
+  },
+  "common": {
+    "close": "Close",
+    "skip": "Skip to content",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "yes": "Yes",
+    "no": "No",
+    "optional": "optional"
+  },
+  "state": {
+    "loading": "Loading…",
+    "error": "Could not load. Check your connection and try again.",
+    "retry": "Try again",
+    "empty": "Nothing here yet."
+  },
+  "seo": {
+    "description": "Liepa: a Latvian kitchen in Riga. Order food for pickup or delivery, or book a table online.",
+    "home": "",
+    "menu": "Menu",
+    "search": "Search",
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "reserve": "Book a table",
+    "about": "About",
+    "contacts": "Contacts",
+    "faq": "FAQ",
+    "delivery": "Delivery and payment",
+    "returns": "Complaints and refunds",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "login": "Sign in",
+    "register": "Create account",
+    "account": "My account",
+    "orders": "Order history",
+    "admin": "Admin",
+    "notFound": "Page not found"
+  },
+  "home": {
+    "orderCta": "Order now",
+    "reserveCta": "Book a table",
+    "categories": "Menu sections",
+    "dishCount": "no dishes | {n} dish | {n} dishes",
+    "featured": "Recommended today",
+    "fullMenu": "Full menu",
+    "howTitle": "How it works",
+    "how": {
+      "order": { "title": "Choose", "text": "Add dishes to the cart straight from the menu." },
+      "delivery": { "title": "Collect", "text": "Pick up at the restaurant or have a courier bring it in Riga." },
+      "reserve": { "title": "Book", "text": "Pick a date, time and party size, and we confirm the table." },
+      "allergens": { "title": "Know what's in it", "text": "Every dish lists its portion and allergens." }
+    },
+    "aboutMore": "More about us",
+    "gallery": "Our dishes",
+    "visit": "Come and visit"
+  },
+  "contacts": {
+    "title": "Contacts",
+    "address": "Address",
+    "hours": "Opening hours",
+    "phone": "Phone",
+    "email": "Email",
+    "map": "Open in maps",
+    "write": "Write to us",
+    "call": "Call us"
+  },
+  "dish": {
+    "add": "Add",
+    "addN": "Add to cart",
+    "added": "Added to cart",
+    "unavailable": "Not available right now",
+    "available": "Available",
+    "vegetarian": "Vegetarian",
+    "sku": "Code",
+    "weight": "Portion",
+    "allergens": "Allergens",
+    "noAllergens": "No allergens listed",
+    "related": "From the same section",
+    "quantity": "Quantity",
+    "backToMenu": "Back to menu",
+    "notFound": "This dish was not found. It may have been taken off the menu."
+  },
+  "allergens": {
+    "gluten": "Gluten",
+    "milk": "Milk",
+    "egg": "Egg",
+    "fish": "Fish",
+    "nuts": "Nuts",
+    "soy": "Soy",
+    "celery": "Celery",
+    "mustard": "Mustard",
+    "sesame": "Sesame",
+    "crustaceans": "Crustaceans"
+  },
+  "menu": {
+    "title": "Menu",
+    "all": "All",
+    "sort": "Sort",
+    "sortMenu": "Menu order",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "vegetarian": "Vegetarian only",
+    "empty": "No dishes in this section match the filters.",
+    "resetFilters": "Clear filters",
+    "filters": "Filters"
+  },
+  "search": {
+    "placeholder": "Dish, ingredient or code",
+    "submit": "Search",
+    "title": "Search",
+    "resultsFor": "Results for “{q}”",
+    "found": "nothing found | {n} dish found | {n} dishes found",
+    "empty": "Nothing matches “{q}”. Try another word or browse the full menu.",
+    "prompt": "Type a dish name or an ingredient."
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty. Pick something from the menu.",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "open": "Open cart",
+    "remove": "Remove {name}",
+    "decrease": "Fewer",
+    "increase": "More",
+    "continue": "Keep browsing",
+    "removedNotice": "Some dishes are no longer available and were removed: {names}.",
+    "dish": "Dish",
+    "price": "Price",
+    "sum": "Total",
+    "deliveryNote": "Delivery is added at checkout."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "steps": {
+      "contact": "Contact details",
+      "delivery": "Collection",
+      "payment": "Payment",
+      "confirm": "Confirmation"
+    },
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Delivery address",
+    "addressHint": "Street, building, flat, city",
+    "savedAddress": "Saved address",
+    "comment": "Order comment",
+    "commentPlaceholder": "For example a door code or preferred time",
+    "summary": "Your order",
+    "subtotal": "Dishes",
+    "deliveryPrice": "Delivery",
+    "total": "Total",
+    "free": "free",
+    "place": "Place order",
+    "placing": "Sending…",
+    "minOrder": "The minimum order for delivery is {sum}.",
+    "paymentNote": "Online payment is not connected yet. You pay when you receive the order.",
+    "loginHint": "Sign in to see this order in your history.",
+    "emptyCart": "Your cart is empty, there is nothing to check out.",
+    "agree": "By placing the order you accept the {terms} and the {privacy}.",
+    "termsLink": "terms of use",
+    "privacyLink": "privacy policy",
+    "errors": {
+      "invalid_field": "Check the highlighted fields.",
+      "dish_unavailable": "Some dishes are no longer available. The cart was updated, please review it.",
+      "below_min_order": "The order is below the delivery minimum.",
+      "payment_not_configured": "This payment method is not available yet.",
+      "too_many_requests": "Too many attempts. Wait a few minutes.",
+      "network": "Cannot reach the server. Check your connection and try again.",
+      "server_error": "Server error. The order was not sent, please try again."
+    }
+  },
+  "fields": {
+    "required": "Fill in this field.",
+    "email": "Enter a valid email address.",
+    "phone": "Enter a phone number, for example +371 20000000.",
+    "password": "The password needs at least 8 characters.",
+    "invalid": "Check this field."
+  },
+  "orderConfirmed": {
+    "title": "Thank you! Order received",
+    "text": "We will contact you to confirm the order. You can follow its status in your account.",
+    "number": "Order no.",
+    "total": "Total",
+    "toMenu": "Back to menu",
+    "toAccount": "My orders"
+  },
+  "status": {
+    "pending": "Awaiting confirmation",
+    "confirmed": "Confirmed",
+    "processing": "Being prepared",
+    "shipped": "On the way",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "reserve": {
+    "title": "Book a table",
+    "intro": "Pick a date, time and party size. The booking is final once we confirm it.",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "guests": "Guests",
+    "date": "Date",
+    "time": "Time",
+    "comment": "Requests",
+    "commentPlaceholder": "For example a high chair or a celebration",
+    "submit": "Book",
+    "sending": "Sending…",
+    "success": "Booking request sent",
+    "successText": "{guests} guests, {when}. We will contact you to confirm.",
+    "again": "Another booking",
+    "hoursNote": "We take bookings from 12:00 to 21:30, up to 60 days ahead.",
+    "errors": {
+      "invalid_field": "Check the fields. The time must be in the future and within opening hours.",
+      "too_many_requests": "Too many attempts. Wait a few minutes.",
+      "network": "Cannot reach the server.",
+      "server_error": "Server error, please try again."
+    }
+  },
+  "about": {
+    "title": "About",
+    "demo": "This is a demo page. Add the restaurant's story and photos in the admin panel."
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": [
+      { "q": "How do I order?", "a": "Open the menu, add dishes to the cart and check out. An account is optional." },
+      { "q": "Can I pick the order up myself?", "a": "Yes. Choose pickup at the restaurant at checkout." },
+      { "q": "How much is delivery?", "a": "The delivery price and minimum order are shown at checkout next to the delivery option." },
+      { "q": "How do I pay?", "a": "For now you pay on receipt, by card or in cash." },
+      { "q": "How do I book a table?", "a": "Open “Book a table”, pick a date, time and party size. We will confirm the booking." },
+      { "q": "Where can I see allergens?", "a": "Every dish page lists its allergens. If in doubt, call us." }
+    ]
+  },
+  "pages": {
+    "templateNote": "Template text. Have it reviewed by a lawyer and add the restaurant's company details before launch.",
+    "delivery": {
+      "title": "Delivery and payment",
+      "sections": [
+        { "h": "Pickup", "p": "Collect your order at the restaurant during opening hours. We will let you know when it is ready." },
+        { "h": "Courier delivery", "p": "We deliver within Riga. The delivery price and minimum order are shown at checkout and may change." },
+        { "h": "Payment", "p": "For now you pay on receipt, by card or in cash. Online payment will be added later." }
+      ]
+    },
+    "returns": {
+      "title": "Complaints and refunds",
+      "sections": [
+        { "h": "If something is wrong", "p": "If a dish is missing or does not match its description, contact us the same day by phone or email." },
+        { "h": "How we handle it", "p": "We review the complaint and offer a replacement or a refund for that item." },
+        { "h": "Food products", "p": "Prepared dishes that match the order cannot be returned, as they are perishable." }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "sections": [
+        { "h": "What we process", "p": "Your name, surname, phone, email and delivery address entered in an order, booking or account." },
+        { "h": "Why", "p": "To fulfil your order or booking and contact you about it. We do not sell data or share it with third parties for marketing." },
+        { "h": "How long", "p": "Order data is kept as long as accounting law requires. You can ask for your account to be deleted at any time." },
+        { "h": "Cookies", "p": "We use only the necessary cookie that keeps you signed in, and browser storage to keep your cart." },
+        { "h": "Your rights", "p": "Under GDPR you can request access to, correction or deletion of your data. Email us at the address on the contacts page." }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "sections": [
+        { "h": "Orders", "p": "An order is binding once the restaurant confirms it. We may contact you if a dish is unavailable." },
+        { "h": "Prices", "p": "Prices are in euros as shown on the menu at the time of ordering. Delivery is charged separately." },
+        { "h": "Bookings", "p": "A booking is valid once confirmed. If you cannot come, please let us know." },
+        { "h": "Accounts", "p": "You are responsible for keeping your password safe. We may block an account that is misused." }
+      ]
+    }
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Create an account",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Phone",
+    "submitLogin": "Sign in",
+    "submitRegister": "Create account",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "why": "Your account keeps your order and booking history, and your cart follows you across devices.",
+    "errors": {
+      "invalid_credentials": "Wrong email or password.",
+      "email_taken": "An account with this email already exists. Try signing in.",
+      "invalid_field": "Check the highlighted fields.",
+      "too_many_requests": "Too many attempts. Wait 15 minutes.",
+      "network": "Cannot reach the server.",
+      "server_error": "Server error, please try again."
+    }
+  },
+  "account": {
+    "title": "My account",
+    "hello": "Hello, {name}!",
+    "profile": "Profile",
+    "orders": "Recent orders",
+    "reservations": "Bookings",
+    "addresses": "Addresses",
+    "addAddress": "Add address",
+    "street": "Street, building, flat",
+    "city": "City",
+    "postal": "Postal code",
+    "default": "Default",
+    "logout": "Sign out",
+    "noOrders": "You have no orders yet.",
+    "noReservations": "You have no bookings yet.",
+    "noAddresses": "No saved addresses.",
+    "allOrders": "All orders",
+    "admin": "Admin panel",
+    "guests": "guests: {n}"
+  },
+  "orders": {
+    "title": "Order history",
+    "number": "No. {id}",
+    "total": "Total",
+    "empty": "No orders yet.",
+    "pickup": "Pickup",
+    "courier": "Delivery"
+  },
+  "notFound": {
+    "title": "This page is not on the menu",
+    "text": "The link is out of date or the page has moved.",
+    "home": "Go home",
+    "menu": "Open the menu"
+  },
+  "footer": {
+    "restaurant": "Restaurant",
+    "info": "Information"
+  },
+  "lang": {
+    "lv": "Latvian",
+    "ru": "Russian",
+    "en": "English"
+  },
+  "admin": {
+    "title": "Admin",
+    "toSite": "View site",
+    "nav": {
+      "dashboard": "Overview",
+      "dishes": "Dishes",
+      "categories": "Sections",
+      "orders": "Orders",
+      "reservations": "Bookings",
+      "customers": "Customers",
+      "content": "Content and contacts",
+      "methods": "Delivery and payment"
+    },
+    "dashboard": {
+      "orders": "Orders in total",
+      "revenue": "Order value",
+      "revenueNote": "excluding cancelled",
+      "dishes": "Dishes",
+      "pending": "Awaiting confirmation",
+      "pendingReservations": "New bookings",
+      "latest": "Latest orders",
+      "popular": "Popular dishes",
+      "sold": "sold: {n}",
+      "none": "No data yet."
+    },
+    "dishes": {
+      "title": "Dishes",
+      "new": "New dish",
+      "name": "Name",
+      "description": "Description",
+      "category": "Section",
+      "price": "Price, €",
+      "available": "Available",
+      "featured": "Recommended on home page",
+      "vegetarian": "Vegetarian",
+      "sku": "Code",
+      "slug": "URL (slug)",
+      "slugHint": "Lowercase Latin letters, digits and hyphens only",
+      "weight": "Weight, g",
+      "sort": "Order",
+      "allergens": "Allergens",
+      "images": "Photos",
+      "upload": "Upload photo",
+      "uploading": "Uploading…",
+      "uploadHint": "JPG, PNG or WebP up to 5 MB",
+      "saveFirst": "Save the dish to add photos.",
+      "deleteConfirm": "Delete “{name}”? Order history is kept.",
+      "deleteImage": "Delete photo",
+      "filter": "Search by name or code",
+      "priceSaved": "Price saved",
+      "created": "Dish created"
+    },
+    "categories": {
+      "title": "Sections",
+      "new": "New section",
+      "name": "Name",
+      "description": "Description",
+      "slug": "URL (slug)",
+      "active": "Visible on site",
+      "sort": "Order",
+      "dishes": "Dishes",
+      "deleteConfirm": "Delete section “{name}”?"
+    },
+    "orders": {
+      "title": "Orders",
+      "all": "All",
+      "customer": "Customer",
+      "status": "Status",
+      "total": "Total",
+      "date": "Date",
+      "delivery": "Collection",
+      "payment": "Payment",
+      "address": "Address",
+      "comment": "Comment",
+      "items": "Items",
+      "unit": "Price",
+      "qty": "Qty",
+      "sum": "Total",
+      "subtotal": "Dishes",
+      "deliveryPrice": "Delivery",
+      "changeStatus": "Change status",
+      "statusSaved": "Status saved",
+      "registered": "Registered customer",
+      "guest": "Guest",
+      "prev": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "none": "No orders."
+    },
+    "reservations": {
+      "title": "Bookings",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "when": "Time",
+      "guests": "Guests",
+      "contact": "Contact",
+      "none": "No bookings."
+    },
+    "customers": {
+      "title": "Customers",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "orders": "Orders",
+      "spent": "Spent",
+      "since": "Joined",
+      "addresses": "Addresses",
+      "admin": "admin",
+      "none": "No customers yet."
+    },
+    "content": {
+      "title": "Content and contacts",
+      "home": "Home page",
+      "heroTitle": "Main heading",
+      "heroText": "Text under the heading",
+      "aboutTitle": "About block heading",
+      "aboutText": "About the restaurant",
+      "contacts": "Contact details",
+      "name": "Restaurant name",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "hours": "Opening hours",
+      "mapUrl": "Map link (https://…)",
+      "demo": "Show the demo notice in the footer"
+    },
+    "methods": {
+      "title": "Delivery and payment",
+      "delivery": "Delivery methods",
+      "payment": "Payment methods",
+      "name": "Name",
+      "price": "Price, €",
+      "minOrder": "Minimum, €",
+      "active": "Active",
+      "integration": "Needs a payment provider integration. Until one is connected this method cannot be switched on."
+    },
+    "errors": {
+      "duplicate": "That URL or code is already taken.",
+      "in_use": "Cannot delete: the section still has dishes.",
+      "invalid_field": "Check the fields.",
+      "invalid_image": "The file is not a valid JPG, PNG or WebP image.",
+      "too_large": "The file is larger than 5 MB.",
+      "integration_required": "Connect an integration for this payment method first.",
+      "server_error": "Server error, please try again.",
+      "network": "Cannot reach the server."
+    }
+  }
+}
