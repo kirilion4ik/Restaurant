@@ -2,11 +2,26 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { tr } from '../i18n.js'
+import { gsap, calm, setMotion } from '../motion/index.js'
 import { site } from '../store/settings.js'
 import AppIcon from './AppIcon.vue'
 
 const { locale, t } = useI18n()
+const root = ref(null)
+let ctx
+onMounted(() => {
+  if (calm()) return
+  ctx = gsap.context(() => {
+    gsap.from('.footer__wordmark span', {
+      yPercent: 105, ease: 'none', stagger: 0.06,
+      scrollTrigger: { trigger: '.footer__wordmark', start: 'top bottom', end: 'bottom 75%', scrub: 0.6 }
+    })
+  }, root.value)
+})
+onUnmounted(() => ctx?.revert())
+
 const info = [
   ['faq', 'nav.faq'],
   ['delivery', 'nav.delivery'],
@@ -24,8 +39,8 @@ const shop = [
 </script>
 
 <template>
-  <footer class="footer">
-    <div class="stripes" aria-hidden="true" />
+  <footer ref="root" class="footer">
+    <p class="footer__wordmark" aria-hidden="true"><span v-for="(c, i) in t('brand.name')" :key="c + i">{{ c }}</span></p>
     <div class="footer__grid page">
       <div class="footer__brand">
         <p class="footer__name">{{ t('brand.name') }}</p>
@@ -47,34 +62,46 @@ const shop = [
         <RouterLink v-for="[name, key] in info" :key="name" :to="{ name, params: { locale } }">{{ t(key) }}</RouterLink>
       </nav>
     </div>
-    <p class="footer__legal page">© {{ new Date().getFullYear() }} {{ t('brand.name') }}</p>
+    <div class="footer__legal page">
+      <span>© {{ new Date().getFullYear() }} {{ t('brand.name') }}</span>
+      <button type="button" @click="setMotion(calm())">{{ calm() ? t('motion.on') : t('motion.off') }}</button>
+    </div>
   </footer>
 </template>
 
 <style scoped>
 .footer {
   margin-top: var(--s9);
-  border-top: 1px solid var(--gold);
+  padding-top: var(--s7);
+  background: var(--umber);
+  color: var(--engobe);
+  overflow: hidden;
+}
+.footer__wordmark {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: min(13.2vw, 15rem);
+  line-height: 1.12;
+  color: var(--ochre);
+  user-select: none;
 }
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.4fr 1.4fr 1fr 1fr;
+  grid-template-columns: 1.3fr 1.5fr 1fr 1fr;
   gap: var(--s6);
   padding-block: var(--s7) var(--s6);
 }
 .footer__name {
   font-family: var(--display);
-  font-size: 2.4rem;
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  line-height: 1;
+  font-size: 1.6rem;
+  line-height: 1.1;
   margin-bottom: var(--s2);
 }
 .footer__demo {
   margin-top: var(--s4);
-  font-size: 0.85rem;
-  color: var(--gold);
+  color: var(--ochre);
 }
 .footer__contacts {
   display: grid;
@@ -89,35 +116,52 @@ const shop = [
   text-decoration: none;
 }
 .footer__contacts svg {
-  color: var(--gold);
+  color: var(--ochre);
   flex: none;
-}
-.footer__contacts a:hover {
-  color: var(--gold);
 }
 nav {
   display: grid;
-  gap: var(--s2);
+  gap: var(--s1);
   align-content: start;
 }
 nav a {
-  text-decoration: none;
   width: fit-content;
+  padding-block: 0.2rem;
+  text-decoration: none;
+  transition: translate 0.35s var(--ease-out), color 0.2s;
+}
+nav a:hover,
+.footer__contacts a:hover {
+  color: var(--ochre);
 }
 nav a:hover {
-  color: var(--gold);
-  text-decoration: underline;
+  translate: 6px;
 }
 .footer__title {
-  font-size: 1.1rem;
-  text-transform: uppercase;
-  color: var(--gold);
   margin-bottom: var(--s2);
+  font-size: 1.1rem;
+  color: var(--ochre);
+}
+.footer__legal button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.footer__legal button:hover {
+  color: var(--ochre);
 }
 .footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s5);
   padding-block: var(--s4) var(--s6);
-  font-size: 0.85rem;
-  border-top: 1px solid rgb(233 185 73 / 0.3);
+  font-size: 0.9rem;
 }
 @media (max-width: 860px) {
   .footer__grid {

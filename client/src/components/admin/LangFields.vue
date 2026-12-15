@@ -1,13 +1,15 @@
 <script setup>
+import { LOCALES } from '../../i18n.js'
+
 defineProps({ modelValue: { type: Object, required: true }, label: String, multiline: Boolean, required: Boolean, max: { type: Number, default: 200 } })
 </script>
 
 <template>
   <fieldset class="lang">
     <legend class="field__label">{{ label }}</legend>
-    <label v-for="l in ['lv', 'ru', 'en']" :key="l" class="lang__row">
+    <label v-for="l in LOCALES" :key="l" class="lang__row">
       <span class="lang__code" :lang="l">{{ l.toUpperCase() }}</span>
-      <textarea v-if="multiline" v-model="modelValue[l]" class="input" :maxlength="max" :required="required && l === 'lv'" :lang="l" />
+      <textarea v-if="multiline" v-model="modelValue[l]" class="input" :maxlength="max" :required="required && l === 'uk'" :lang="l" />
       <input v-else v-model="modelValue[l]" class="input" :maxlength="max" :required="required" :lang="l" />
     </label>
   </fieldset>
@@ -34,7 +36,6 @@ defineProps({ modelValue: { type: Object, required: true }, label: String, multi
   padding-top: 0.8rem;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 </style>

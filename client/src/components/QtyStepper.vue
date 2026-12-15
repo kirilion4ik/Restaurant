@@ -23,7 +23,7 @@ const set = (v) => emit('update:modelValue', Math.max(props.min, Math.min(50, v)
   grid-template-columns: 40px 2.5ch 40px;
   align-items: center;
   border: 1px solid currentColor;
-  border-radius: var(--radius);
+  border-radius: 999px;
   height: 44px;
 }
 .stepper button {
@@ -33,10 +33,10 @@ const set = (v) => emit('update:modelValue', Math.max(props.min, Math.min(50, v)
   border: 0;
   background: none;
   cursor: pointer;
-  border-radius: var(--radius);
+  border-radius: 999px;
 }
 .stepper button:hover:not(:disabled) {
-  background: rgb(22 40 92 / 0.08);
+  background: rgb(17 67 42 / 0.08);
 }
 .stepper button:disabled {
   opacity: 0.35;
