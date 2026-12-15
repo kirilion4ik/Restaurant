@@ -10,3 +10,4 @@ server/uploads/*
 .impeccable/decision.json
 .impeccable/review/
 .playwright-mcp/
+.wrangler/
