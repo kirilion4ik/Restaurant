@@ -1,20 +1,19 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
-import DecoCorners from '../components/DecoCorners.vue'
+import PlateArt from '../plate/PlateArt.vue'
 
 const { locale, t } = useI18n()
 </script>
 
 <template>
-  <section class="page lost rule-frame" aria-labelledby="lost-title">
-    <DecoCorners />
-    <p class="lost__code num" aria-hidden="true">404</p>
+  <section class="page lost" aria-labelledby="lost-title">
+    <p class="lost__code" aria-hidden="true">4<PlateArt class="lost__plate" :dish="{ id: 3, slug: '' }" />4</p>
     <h1 id="lost-title">{{ t('notFound.title') }}</h1>
     <p>{{ t('notFound.text') }}</p>
     <div class="actions">
-      <RouterLink class="plate" :to="{ name: 'menu', params: { locale } }">{{ t('notFound.menu') }}</RouterLink>
-      <RouterLink class="plate plate--outline" :to="{ name: 'home', params: { locale } }">{{ t('notFound.home') }}</RouterLink>
+      <RouterLink class="btn" :to="{ name: 'menu', params: { locale } }">{{ t('notFound.menu') }}</RouterLink>
+      <RouterLink class="btn btn--outline" :to="{ name: 'home', params: { locale } }">{{ t('notFound.home') }}</RouterLink>
     </div>
   </section>
 </template>
@@ -22,8 +21,7 @@ const { locale, t } = useI18n()
 <style scoped>
 .lost {
   position: relative;
-  margin-top: var(--s7);
-  padding: clamp(3rem, 8vw, 6rem) var(--s5);
+  padding: calc(var(--bar) + var(--s7)) 0 0;
   display: grid;
   justify-items: center;
   gap: var(--s4);
@@ -32,12 +30,23 @@ const { locale, t } = useI18n()
 .lost__code {
   font-family: var(--display);
   font-size: clamp(5rem, 18vw, 10rem);
-  line-height: 0.9;
-  color: var(--gold);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.08em;
+  color: var(--ochre);
 }
 h1 {
   font-size: clamp(1.8rem, 4vw, 2.8rem);
-  text-transform: uppercase;
+}
+.lost__plate {
+  width: 0.95em;
+  font-size: inherit;
+  box-shadow: none;
+  animation: lost 14s linear infinite;
+}
+@keyframes lost {
+  to { rotate: 360deg; }
 }
 .actions {
   display: flex;

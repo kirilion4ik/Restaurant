@@ -64,9 +64,9 @@ const go = (query) => router.replace({ query: { ...route.query, ...query } })
       </table>
     </div>
     <nav v-if="pages > 1" class="pager" :aria-label="t('admin.orders.pageOf', { page, pages })">
-      <button class="plate plate--outline plate--small" type="button" :disabled="page <= 1" @click="go({ page: page - 1 })">{{ t('admin.orders.prev') }}</button>
+      <button class="btn btn--outline btn--small" type="button" :disabled="page <= 1" @click="go({ page: page - 1 })">{{ t('admin.orders.prev') }}</button>
       <span>{{ t('admin.orders.pageOf', { page, pages }) }}</span>
-      <button class="plate plate--outline plate--small" type="button" :disabled="page >= pages" @click="go({ page: page + 1 })">{{ t('admin.orders.next') }}</button>
+      <button class="btn btn--outline btn--small" type="button" :disabled="page >= pages" @click="go({ page: page + 1 })">{{ t('admin.orders.next') }}</button>
     </nav>
   </template>
 </template>

@@ -39,7 +39,7 @@ async function setStatus(status) {
 <template>
   <div class="a-head">
     <h1>#{{ route.params.id }}</h1>
-    <RouterLink class="plate plate--outline plate--small" :to="{ name: 'admin-orders', params: { locale } }">{{ t('common.back') }}</RouterLink>
+    <RouterLink class="btn btn--outline btn--small" :to="{ name: 'admin-orders', params: { locale } }">{{ t('common.back') }}</RouterLink>
   </div>
   <StateBlock v-if="state !== 'ready'" :state="state" @retry="load" />
   <div v-else class="layout">
@@ -116,7 +116,7 @@ tfoot td {
   font-weight: 600;
 }
 .total td {
-  border-top: 2px solid var(--ultra);
+  border-top: 2px solid var(--glaze);
   font-size: 1.05rem;
 }
 .facts {
@@ -127,13 +127,13 @@ tfoot td {
 }
 .facts dt {
   font-weight: 600;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .facts dd {
   margin: 0;
 }
 .facts a {
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .pre {
   white-space: pre-line;

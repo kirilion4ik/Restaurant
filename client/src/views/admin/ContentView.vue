@@ -45,7 +45,7 @@ async function save(key, feedback) {
       <LangFields v-model="data.home.hero_text" :label="t('admin.content.heroText')" multiline :max="400" />
       <LangFields v-model="data.home.about_title" :label="t('admin.content.aboutTitle')" required :max="120" />
       <LangFields v-model="data.home.about_text" :label="t('admin.content.aboutText')" multiline :max="3000" />
-      <button class="plate plate--ultra plate--small" type="submit">{{ t('common.save') }}</button>
+      <button class="btn btn--glaze btn--small" type="submit">{{ t('common.save') }}</button>
       <p class="a-msg" role="status">{{ home.notice.value }}</p>
       <p v-if="home.error.value" class="a-err" role="alert">{{ home.error.value }}</p>
     </form>
@@ -61,7 +61,7 @@ async function save(key, feedback) {
       <LangFields v-model="data.contacts.hours" :label="t('admin.content.hours')" required :max="120" />
       <label class="field"><span class="field__label">{{ t('admin.content.mapUrl') }}</span><input v-model="data.contacts.map_url" class="input" type="url" pattern="https://.*" maxlength="500" /></label>
       <label class="a-check"><input v-model="data.contacts.demo" type="checkbox" />{{ t('admin.content.demo') }}</label>
-      <button class="plate plate--ultra plate--small" type="submit">{{ t('common.save') }}</button>
+      <button class="btn btn--glaze btn--small" type="submit">{{ t('common.save') }}</button>
       <p class="a-msg" role="status">{{ contacts.notice.value }}</p>
       <p v-if="contacts.error.value" class="a-err" role="alert">{{ contacts.error.value }}</p>
     </form>
@@ -75,7 +75,7 @@ async function save(key, feedback) {
   gap: var(--s5);
   align-items: start;
 }
-.a-form > .plate {
+.a-form > .btn {
   justify-self: start;
 }
 @media (max-width: 1100px) {

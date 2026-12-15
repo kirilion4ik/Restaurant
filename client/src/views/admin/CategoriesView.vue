@@ -13,7 +13,7 @@ const { error, notice, fail, ok } = useAdmin()
 const list = ref([])
 const state = ref('loading')
 const editing = ref(null)
-const blank = () => ({ id: null, slug: '', name: { lv: '', ru: '', en: '' }, description: { lv: '', ru: '', en: '' }, sort_order: 0, is_active: true })
+const blank = () => ({ id: null, slug: '', name: { uk: '', en: '' }, description: { uk: '', en: '' }, sort_order: 0, is_active: true })
 const form = reactive(blank())
 
 async function load() {
@@ -60,7 +60,7 @@ async function remove(c) {
 <template>
   <div class="a-head">
     <h1>{{ t('admin.categories.title') }}</h1>
-    <button class="plate plate--ultra plate--small" type="button" @click="edit(null)"><AppIcon name="plus" :size="16" />{{ t('admin.categories.new') }}</button>
+    <button class="btn btn--glaze btn--small" type="button" @click="edit(null)"><AppIcon name="plus" :size="16" />{{ t('admin.categories.new') }}</button>
   </div>
   <p class="a-msg" role="status">{{ notice }}</p>
   <p v-if="error" class="a-err" role="alert">{{ error }}</p>
@@ -75,8 +75,8 @@ async function remove(c) {
     </div>
     <label class="a-check"><input v-model="form.is_active" type="checkbox" />{{ t('admin.categories.active') }}</label>
     <div class="actions">
-      <button class="plate plate--ultra plate--small" type="submit">{{ t('common.save') }}</button>
-      <button class="plate plate--outline plate--small" type="button" @click="editing = null">{{ t('common.cancel') }}</button>
+      <button class="btn btn--glaze btn--small" type="submit">{{ t('common.save') }}</button>
+      <button class="btn btn--outline btn--small" type="button" @click="editing = null">{{ t('common.cancel') }}</button>
     </div>
   </form>
 

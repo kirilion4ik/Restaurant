@@ -28,10 +28,10 @@ onMounted(load)
   <div class="page">
     <StateBlock v-if="state === 'loading' || state === 'error'" :state="state" @retry="load" />
     <StateBlock v-else-if="state === 'empty'" state="empty" :message="t('orders.empty')">
-      <RouterLink class="plate" :to="{ name: 'menu', params: { locale } }">{{ t('nav.menu') }}</RouterLink>
+      <RouterLink class="btn" :to="{ name: 'menu', params: { locale } }">{{ t('nav.menu') }}</RouterLink>
     </StateBlock>
     <div v-else class="list">
-      <article v-for="o in orders" :key="o.id" class="paper order">
+      <article v-for="o in orders" :key="o.id" v-rise class="paper order">
         <header>
           <h2 class="num">{{ t('orders.number', { id: String(o.id).padStart(6, '0') }) }}</h2>
           <span>{{ dateTime(o.created_at, locale) }}</span>
@@ -66,24 +66,24 @@ header {
   align-items: center;
   gap: var(--s2) var(--s5);
   padding-bottom: var(--s3);
-  border-bottom: 2px solid var(--ultra);
+  border-bottom: 2px solid var(--glaze);
 }
 h2 {
   font-size: 1.5rem;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .badge {
   margin-left: auto;
   padding: 2px 10px;
-  border: 1px solid var(--ultra);
+  border: 1px solid var(--glaze);
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .badge[data-status='cancelled'] {
-  color: var(--carmine);
-  border-color: var(--carmine);
+  color: var(--beet);
+  border-color: var(--beet);
 }
 ul {
   list-style: none;
@@ -101,13 +101,13 @@ li,
 .total {
   align-items: baseline;
   padding-top: var(--s3);
-  border-top: 1px dashed rgb(22 40 92 / 0.45);
+  border-top: 1px dashed rgb(17 67 42 / 0.45);
   font-weight: 600;
 }
 .total strong {
   font-family: var(--display);
   font-weight: 400;
   font-size: 1.6rem;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 </style>

@@ -9,7 +9,7 @@ const { t, tm, rt } = useI18n()
 <template>
   <PageHead :title="t(`pages.${page}.title`)" />
   <div class="page wrap">
-    <article class="paper doc">
+    <article v-rise class="paper doc">
       <p v-if="page !== 'delivery'" class="template">{{ t('pages.templateNote') }}</p>
       <section v-for="(s, i) in tm(`pages.${page}.sections`)" :key="i">
         <h2>{{ rt(s.h) }}</h2>
@@ -31,14 +31,13 @@ const { t, tm, rt } = useI18n()
 }
 .template {
   padding: var(--s3) var(--s4);
-  border: 1px dashed var(--ultra);
-  color: var(--ultra);
+  border: 1px dashed var(--glaze);
+  color: var(--glaze);
   font-size: 0.9rem;
 }
 h2 {
   font-size: 1.6rem;
-  text-transform: uppercase;
-  color: var(--ultra);
+  color: var(--glaze);
   margin-bottom: var(--s2);
 }
 p {

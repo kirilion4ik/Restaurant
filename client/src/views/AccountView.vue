@@ -17,7 +17,7 @@ const addresses = ref([])
 const state = ref('loading')
 const profile = reactive({ first_name: auth.user.first_name, last_name: auth.user.last_name, phone: auth.user.phone })
 const profileMsg = ref('')
-const address = reactive({ street: '', city: 'Rīga', postal_code: '' })
+const address = reactive({ street: '', city: 'Київ', postal_code: '' })
 const addressError = ref('')
 
 async function load() {
@@ -69,15 +69,15 @@ async function signOut() {
 <template>
   <PageHead :title="t('account.title')" :lead="t('account.hello', { name: auth.user.first_name })">
     <div class="head-actions">
-      <RouterLink v-if="auth.user.role === 'admin'" class="plate plate--gold plate--small" :to="{ name: 'admin', params: { locale } }">{{ t('account.admin') }}</RouterLink>
-      <button class="plate plate--outline plate--small" type="button" @click="signOut"><AppIcon name="logout" :size="16" />{{ t('account.logout') }}</button>
+      <RouterLink v-if="auth.user.role === 'admin'" class="btn btn--small" :to="{ name: 'admin', params: { locale } }">{{ t('account.admin') }}</RouterLink>
+      <button class="btn btn--outline btn--small" type="button" @click="signOut"><AppIcon name="logout" :size="16" />{{ t('account.logout') }}</button>
     </div>
   </PageHead>
 
   <div class="page">
     <StateBlock v-if="state !== 'ready'" :state="state" @retry="load" />
     <div v-else class="grid">
-      <section class="paper panel" aria-labelledby="orders-title">
+      <section v-rise class="paper panel" aria-labelledby="orders-title">
         <div class="panel__head">
           <h2 id="orders-title">{{ t('account.orders') }}</h2>
           <RouterLink :to="{ name: 'orders', params: { locale } }">{{ t('account.allOrders') }}</RouterLink>
@@ -93,7 +93,7 @@ async function signOut() {
         </ul>
       </section>
 
-      <section class="paper panel" aria-labelledby="res-title">
+      <section v-rise class="paper panel" aria-labelledby="res-title">
         <div class="panel__head">
           <h2 id="res-title">{{ t('account.reservations') }}</h2>
           <RouterLink :to="{ name: 'reserve', params: { locale } }">{{ t('nav.reserve') }}</RouterLink>
@@ -108,7 +108,7 @@ async function signOut() {
         </ul>
       </section>
 
-      <section class="paper panel" aria-labelledby="profile-title">
+      <section v-rise class="paper panel" aria-labelledby="profile-title">
         <h2 id="profile-title">{{ t('account.profile') }}</h2>
         <form class="form" @submit.prevent="saveProfile">
           <label class="field"><span class="field__label">{{ t('auth.firstName') }}</span><input v-model="profile.first_name" class="input" maxlength="80" required /></label>
@@ -116,13 +116,13 @@ async function signOut() {
           <label class="field"><span class="field__label">{{ t('auth.phone') }}</span><input v-model="profile.phone" class="input" type="tel" maxlength="32" /></label>
           <label class="field"><span class="field__label">{{ t('auth.email') }}</span><input :value="auth.user.email" class="input" disabled /></label>
           <div class="form__foot">
-            <button class="plate plate--ultra plate--small" type="submit">{{ t('common.save') }}</button>
+            <button class="btn btn--glaze btn--small" type="submit">{{ t('common.save') }}</button>
             <span role="status">{{ profileMsg }}</span>
           </div>
         </form>
       </section>
 
-      <section class="paper panel" aria-labelledby="addr-title">
+      <section v-rise class="paper panel" aria-labelledby="addr-title">
         <h2 id="addr-title">{{ t('account.addresses') }}</h2>
         <p v-if="!addresses.length" class="empty">{{ t('account.noAddresses') }}</p>
         <ul v-else class="rows">
@@ -139,7 +139,7 @@ async function signOut() {
             <label class="field"><span class="field__label">{{ t('account.postal') }}</span><input v-model="address.postal_code" class="input" maxlength="16" autocomplete="postal-code" /></label>
           </div>
           <p v-if="addressError" class="field__error" role="alert">{{ addressError }}</p>
-          <button class="plate plate--outline plate--small" type="submit"><AppIcon name="plus" :size="16" />{{ t('account.addAddress') }}</button>
+          <button class="btn btn--outline btn--small" type="submit"><AppIcon name="plus" :size="16" />{{ t('account.addAddress') }}</button>
         </form>
       </section>
     </div>
@@ -164,8 +164,7 @@ async function signOut() {
 }
 .panel h2 {
   font-size: 1.6rem;
-  text-transform: uppercase;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .panel__head {
   display: flex;
@@ -175,7 +174,7 @@ async function signOut() {
 }
 .panel__head a {
   font-weight: 600;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .empty {
   margin-top: var(--s4);
@@ -191,7 +190,7 @@ async function signOut() {
   align-items: center;
   gap: var(--s2) var(--s4);
   padding-block: var(--s3);
-  border-bottom: 1px dashed rgb(22 40 92 / 0.45);
+  border-bottom: 1px dashed rgb(17 67 42 / 0.45);
 }
 .rows li > :last-child {
   margin-left: auto;
@@ -201,26 +200,26 @@ async function signOut() {
 }
 .badge {
   padding: 2px 10px;
-  border: 1px solid var(--ultra);
+  border: 1px solid var(--glaze);
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .badge[data-status='cancelled'] {
-  color: var(--carmine);
-  border-color: var(--carmine);
+  color: var(--beet);
+  border-color: var(--beet);
 }
 .badge[data-status='completed'] {
-  background: var(--ultra);
-  color: var(--paper);
+  background: var(--glaze);
+  color: var(--engobe);
 }
 .form {
   display: grid;
   gap: var(--s3);
   margin-top: var(--s4);
 }
-.form > .plate {
+.form > .btn {
   justify-self: start;
 }
 .form__row {
@@ -233,7 +232,7 @@ async function signOut() {
   align-items: center;
   gap: var(--s3);
   font-weight: 500;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .icon-btn {
   display: grid;
@@ -243,11 +242,11 @@ async function signOut() {
   border: 0;
   border-radius: 8px;
   background: none;
-  color: var(--ultra);
+  color: var(--glaze);
   cursor: pointer;
 }
 .icon-btn:hover {
-  background: rgb(22 40 92 / 0.08);
+  background: rgb(17 67 42 / 0.08);
 }
 .input:disabled {
   opacity: 0.7;

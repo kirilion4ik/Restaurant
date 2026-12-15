@@ -7,7 +7,7 @@ import { tr } from '../i18n.js'
 import { site } from '../store/settings.js'
 import { setSeo } from '../router.js'
 import PageHead from '../components/PageHead.vue'
-import DishLabel from '../components/DishLabel.vue'
+import DishCard from '../components/DishCard.vue'
 import StateBlock from '../components/StateBlock.vue'
 
 const { locale, t } = useI18n()
@@ -55,6 +55,7 @@ function setQuery(patch) {
   <PageHead :title="category ? tr(category.name, locale) : t('menu.title')" :lead="category ? tr(category.description, locale) : ''" />
 
   <div class="page menu">
+    <div class="bar">
     <nav class="tabs" :aria-label="t('home.categories')">
       <RouterLink :to="{ name: 'menu', params: { locale }, query: route.query }" :class="{ on: !route.params.category }">{{ t('menu.all') }}</RouterLink>
       <RouterLink
@@ -80,15 +81,17 @@ function setQuery(patch) {
       </label>
     </div>
 
+    </div>
+
     <StateBlock v-if="state === 'loading' || state === 'error'" :state="state" @retry="load" />
     <StateBlock v-else-if="state === 'empty'" state="empty" :message="t('menu.empty')">
-      <button class="plate plate--outline plate--small" type="button" @click="router.replace({ query: {} })">{{ t('menu.resetFilters') }}</button>
+      <button class="btn btn--outline btn--small" type="button" @click="router.replace({ query: {} })">{{ t('menu.resetFilters') }}</button>
     </StateBlock>
     <template v-else>
       <section v-for="g in groups" :key="g.key" class="group" :aria-label="g.title || undefined">
-        <h2 v-if="g.title" class="group__title">{{ g.title }}</h2>
+        <h2 v-if="g.title" :key="g.title" v-letters class="group__title">{{ g.title }}</h2>
         <div class="grid">
-          <DishLabel v-for="d in g.items" :key="d.id" :dish="d" />
+          <DishCard v-for="d in g.items" :key="d.id" :dish="d" />
         </div>
       </section>
     </template>
@@ -96,90 +99,104 @@ function setQuery(patch) {
 </template>
 
 <style scoped>
+.bar {
+  color-scheme: light;
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+  margin-bottom: var(--s7);
+  padding: var(--s2);
+  border-radius: 34px;
+  background: var(--engobe);
+  color: var(--umber);
+  box-shadow: var(--shadow);
+}
+.bar :focus-visible {
+  outline-color: var(--beet);
+}
 .tabs {
   display: flex;
-  gap: 0;
   overflow-x: auto;
-  border: 1px solid var(--gold);
   scrollbar-width: none;
 }
 .tabs a {
-  flex: 1 0 auto;
-  padding: var(--s3) var(--s5);
-  text-align: center;
-  font-family: var(--display);
-  font-size: 1.15rem;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 46px;
+  padding: 0 var(--s4);
+  border-radius: 999px;
+  font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
-  border-right: 1px solid var(--gold);
-  transition: background-color 0.2s, color 0.2s;
-}
-.tabs a:last-child {
-  border-right: 0;
+  transition: background-color 0.3s, color 0.3s;
 }
 .tabs a:hover {
-  background: rgb(233 185 73 / 0.12);
+  background: rgb(242 177 52 / 0.45);
 }
 .tabs a.on {
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--copper);
+  color: var(--engobe);
 }
 .tools {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: var(--s4);
-  margin-block: var(--s5) var(--s7);
+  gap: var(--s1) var(--s4);
+  padding-inline: var(--s3);
 }
-.check {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s2);
-  font-weight: 500;
-  cursor: pointer;
-  min-height: 44px;
-}
-.check input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--gold);
-}
+.check,
 .sort {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
+  min-height: 44px;
   font-weight: 500;
+}
+.check {
+  cursor: pointer;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--copper);
 }
 .sort select {
   min-height: 44px;
-  padding: 0 var(--s4);
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-  background: var(--ultra);
+  padding: 0 var(--s3);
+  border: 1.5px solid rgb(43 23 16 / 0.4);
+  border-radius: 999px;
+  background: var(--engobe);
+  color-scheme: light;
 }
 .group + .group {
-  margin-top: var(--s8);
+  margin-top: var(--s9);
 }
 .group__title {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: var(--s5);
-  display: flex;
-  align-items: center;
-  gap: var(--s4);
-}
-.group__title::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: rgb(233 185 73 / 0.5);
+  margin-bottom: var(--s6);
+  font-size: clamp(1.9rem, 5vw, 4rem);
+  color: var(--ochre);
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: var(--s6) var(--s5);
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: var(--s8) var(--s7);
+}
+@media (max-width: 700px) {
+  .bar {
+    position: static;
+    border-radius: 28px;
+  }
+  .tabs {
+    max-width: 100%;
+  }
+  .sort span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
 }
 </style>

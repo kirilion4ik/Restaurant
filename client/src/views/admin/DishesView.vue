@@ -63,7 +63,7 @@ async function remove(d) {
 <template>
   <div class="a-head">
     <h1>{{ t('admin.dishes.title') }}</h1>
-    <RouterLink class="plate plate--ultra plate--small" :to="{ name: 'admin-dish', params: { locale, id: 'new' } }"><AppIcon name="plus" :size="16" />{{ t('admin.dishes.new') }}</RouterLink>
+    <RouterLink class="btn btn--glaze btn--small" :to="{ name: 'admin-dish', params: { locale, id: 'new' } }"><AppIcon name="plus" :size="16" />{{ t('admin.dishes.new') }}</RouterLink>
   </div>
   <div class="bar">
     <label class="visually-hidden" for="dish-filter">{{ t('admin.dishes.filter') }}</label>
@@ -134,6 +134,6 @@ async function remove(d) {
   display: inline;
   vertical-align: middle;
   margin-left: 4px;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 </style>
