@@ -22,7 +22,7 @@ onMounted(() => {
 <template>
   <RouterView v-if="isAdmin" />
   <template v-else>
-    <a class="skip plate plate--gold plate--small" href="#main">{{ t('common.skip') }}</a>
+    <a class="skip btn btn--small" href="#main">{{ t('common.skip') }}</a>
     <SiteHeader />
     <main id="main" tabindex="-1">
       <RouterView />

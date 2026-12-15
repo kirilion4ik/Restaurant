@@ -50,8 +50,7 @@ const err = (k) => errors[k] && t(`fields.${errors[k]}`)
 <template>
   <PageHead :title="mode === 'login' ? t('auth.loginTitle') : t('auth.registerTitle')" :lead="t('auth.why')" />
   <div class="page wrap">
-    <form class="paper card" novalidate @submit.prevent="submit">
-      <div class="stripes" aria-hidden="true" />
+    <form v-rise class="paper card" novalidate @submit.prevent="submit">
       <div class="card__body">
         <template v-if="mode === 'register'">
           <div class="row">
@@ -90,7 +89,7 @@ const err = (k) => errors[k] && t(`fields.${errors[k]}`)
           <span v-if="errors.password" class="field__error">{{ err('password') }}</span>
         </label>
         <p v-if="formError" class="notice notice--error" role="alert">{{ t(`auth.errors.${formError}`) }}</p>
-        <button class="plate" type="submit" :disabled="sending">{{ mode === 'login' ? t('auth.submitLogin') : t('auth.submitRegister') }}</button>
+        <button class="btn" type="submit" :disabled="sending">{{ mode === 'login' ? t('auth.submitLogin') : t('auth.submitRegister') }}</button>
         <p class="switch">
           {{ mode === 'login' ? t('auth.noAccount') : t('auth.haveAccount') }}
           <RouterLink :to="{ name: mode === 'login' ? 'register' : 'login', params: { locale }, query: route.query }">
@@ -121,7 +120,7 @@ const err = (k) => errors[k] && t(`fields.${errors[k]}`)
 }
 .switch a {
   font-weight: 600;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 @media (max-width: 480px) {
   .row {

@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { api } from '../api.js'
 import PageHead from '../components/PageHead.vue'
-import DishLabel from '../components/DishLabel.vue'
+import DishCard from '../components/DishCard.vue'
 import StateBlock from '../components/StateBlock.vue'
 
 const { locale, t } = useI18n()
@@ -37,19 +37,19 @@ function submit() {
     <form class="search" role="search" @submit.prevent="submit">
       <label class="visually-hidden" for="search-page">{{ t('search.title') }}</label>
       <input id="search-page" v-model="q" type="search" :placeholder="t('search.placeholder')" />
-      <button class="plate plate--gold" type="submit">{{ t('search.submit') }}</button>
+      <button class="btn" type="submit">{{ t('search.submit') }}</button>
     </form>
   </PageHead>
   <div class="page">
     <p v-if="state === 'idle'" class="hint">{{ t('search.prompt') }}</p>
     <StateBlock v-else-if="state === 'loading' || state === 'error'" :state="state" @retry="load" />
     <StateBlock v-else-if="state === 'empty'" state="empty" :message="t('search.empty', { q })">
-      <RouterLink class="plate plate--outline plate--small" :to="{ name: 'menu', params: { locale } }">{{ t('home.fullMenu') }}</RouterLink>
+      <RouterLink class="btn btn--outline btn--small" :to="{ name: 'menu', params: { locale } }">{{ t('home.fullMenu') }}</RouterLink>
     </StateBlock>
     <template v-else>
       <p class="count" role="status">{{ t('search.found', results.length) }}</p>
       <div class="grid">
-        <DishLabel v-for="d in results" :key="d.id" :dish="d" />
+        <DishCard v-for="d in results" :key="d.id" :dish="d" />
       </div>
     </template>
   </div>
@@ -66,12 +66,12 @@ function submit() {
   flex: 1;
   min-height: 48px;
   padding: 0 var(--s4);
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-  background: rgb(244 238 226 / 0.08);
+  border: 1px solid var(--ochre);
+  border-radius: 999px;
+  background: rgb(255 250 236 / 0.08);
 }
 .search input::placeholder {
-  color: rgb(244 238 226 / 0.72);
+  color: rgb(255 250 236 / 0.72);
 }
 .hint,
 .count {
@@ -80,7 +80,7 @@ function submit() {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
   gap: var(--s6) var(--s5);
 }
 </style>

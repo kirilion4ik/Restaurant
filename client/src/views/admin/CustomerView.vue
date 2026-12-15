@@ -26,7 +26,7 @@ onMounted(load)
 <template>
   <div class="a-head">
     <h1>{{ c ? `${c.first_name} ${c.last_name}` : t('admin.customers.title') }}</h1>
-    <RouterLink class="plate plate--outline plate--small" :to="{ name: 'admin-customers', params: { locale } }">{{ t('common.back') }}</RouterLink>
+    <RouterLink class="btn btn--outline btn--small" :to="{ name: 'admin-customers', params: { locale } }">{{ t('common.back') }}</RouterLink>
   </div>
   <StateBlock v-if="state !== 'ready'" :state="state" @retry="load" />
   <div v-else class="layout">
@@ -73,13 +73,13 @@ onMounted(load)
 }
 .facts dt {
   font-weight: 600;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .facts dd {
   margin: 0;
 }
 .facts a {
-  color: var(--ultra);
+  color: var(--glaze);
 }
 @media (max-width: 1000px) {
   .layout {

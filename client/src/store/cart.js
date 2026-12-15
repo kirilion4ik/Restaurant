@@ -2,7 +2,7 @@ import { reactive, computed, watch } from 'vue'
 import { api, toCents } from '../api.js'
 import { auth } from './auth.js'
 
-const KEY = 'liepa_cart'
+const KEY = 'polumysok_cart'
 const MAX_QTY = 50
 
 function restore() {

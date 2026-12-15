@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-- Frontend: Vue 3 + Vite + Vue Router + Vue I18n (LV primary, RU, EN).
+- Frontend: Vue 3 + Vite + Vue Router + Vue I18n (UK primary, EN), GSAP, three.js.
 - Backend: Node.js + Express REST API.
 - Database: PostgreSQL. Development runs on embedded PGlite (no install); production points `DATABASE_URL` at a regular PostgreSQL server. Same SQL migrations for both.
 - Money stored as `numeric(10,2)`; never float.
@@ -16,7 +16,7 @@ web
 
 ## Users
 
-- Guests in Latvia (Riga) who want to order food for pickup or delivery from their phone, or book a table for a specific date and time.
+- Guests in Ukraine (Kyiv) who want to order food for pickup or delivery from their phone, or book a table for a specific date and time.
 - Restaurant staff (admin role) who manage the menu, prices, availability, incoming orders, reservations and site contact info.
 
 ## Product Purpose

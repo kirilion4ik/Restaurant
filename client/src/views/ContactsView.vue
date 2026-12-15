@@ -16,7 +16,7 @@ const { locale, t } = useI18n()
     <StateBlock v-if="site.error" state="error" @retry="loadSite" />
     <StateBlock v-else-if="!site.contacts" state="loading" />
     <div v-else class="grid">
-      <dl class="paper facts">
+      <dl v-rise class="paper facts">
         <div>
           <dt><AppIcon name="pin" />{{ t('contacts.address') }}</dt>
           <dd>{{ site.contacts.address }}</dd>
@@ -35,10 +35,10 @@ const { locale, t } = useI18n()
         </div>
       </dl>
       <div class="actions">
-        <a class="plate" :href="`tel:${site.contacts.phone.replace(/\s/g, '')}`"><AppIcon name="phone" :size="18" />{{ t('contacts.call') }}</a>
-        <a class="plate plate--outline" :href="`mailto:${site.contacts.email}`"><AppIcon name="mail" :size="18" />{{ t('contacts.write') }}</a>
-        <a v-if="site.contacts.map_url" class="plate plate--outline" :href="site.contacts.map_url" target="_blank" rel="noopener noreferrer"><AppIcon name="pin" :size="18" />{{ t('contacts.map') }}</a>
-        <RouterLink class="plate plate--outline" :to="{ name: 'reserve', params: { locale } }">{{ t('nav.reserve') }}</RouterLink>
+        <a class="btn" :href="`tel:${site.contacts.phone.replace(/\s/g, '')}`"><AppIcon name="phone" :size="18" />{{ t('contacts.call') }}</a>
+        <a class="btn btn--outline" :href="`mailto:${site.contacts.email}`"><AppIcon name="mail" :size="18" />{{ t('contacts.write') }}</a>
+        <a v-if="site.contacts.map_url" class="btn btn--outline" :href="site.contacts.map_url" target="_blank" rel="noopener noreferrer"><AppIcon name="pin" :size="18" />{{ t('contacts.map') }}</a>
+        <RouterLink class="btn btn--outline" :to="{ name: 'reserve', params: { locale } }">{{ t('nav.reserve') }}</RouterLink>
       </div>
     </div>
   </div>
@@ -47,7 +47,7 @@ const { locale, t } = useI18n()
 <style scoped>
 .grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: minmax(0, 1.6fr) 1fr;
   gap: var(--s6);
   align-items: start;
 }
@@ -58,7 +58,7 @@ const { locale, t } = useI18n()
 }
 .facts div {
   padding-block: var(--s4);
-  border-bottom: 1px dashed rgb(22 40 92 / 0.45);
+  border-bottom: 1px dashed rgb(17 67 42 / 0.45);
 }
 .facts div:last-child {
   border-bottom: 0;
@@ -69,15 +69,14 @@ dt {
   gap: var(--s2);
   font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 dd {
   margin: var(--s2) 0 0;
   font-family: var(--display);
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  color: var(--ink);
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+  color: var(--umber);
 }
 dd a {
   text-decoration: none;
@@ -91,7 +90,7 @@ dd a:hover {
 }
 @media (max-width: 860px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

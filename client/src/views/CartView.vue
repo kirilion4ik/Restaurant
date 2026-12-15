@@ -7,7 +7,7 @@ import { money, tr } from '../i18n.js'
 import { cart, subtotalCents, setQuantity, removeFromCart, refreshCart } from '../store/cart.js'
 import PageHead from '../components/PageHead.vue'
 import QtyStepper from '../components/QtyStepper.vue'
-import LindenSeal from '../components/LindenSeal.vue'
+import PlateArt from '../plate/PlateArt.vue'
 import AppIcon from '../components/AppIcon.vue'
 
 const { locale, t } = useI18n()
@@ -25,18 +25,18 @@ onMounted(async () => {
 <template>
   <PageHead :title="t('cart.title')" />
   <div class="page">
-    <p v-if="removed.length" class="notice notice--gold" role="status">
+    <p v-if="removed.length" class="notice notice--ochre" role="status">
       {{ t('cart.removedNotice', { names: removed.map((i) => tr(i.name, locale)).join(', ') }) }}
     </p>
 
     <div v-if="!cart.items.length" class="empty">
-      <LindenSeal class="empty__seal" />
+      <PlateArt class="empty__seal" :dish="{ id: 1, slug: '' }" />
       <p>{{ t('cart.empty') }}</p>
-      <RouterLink class="plate" :to="{ name: 'menu', params: { locale } }">{{ t('nav.menu') }}</RouterLink>
+      <RouterLink class="btn" :to="{ name: 'menu', params: { locale } }">{{ t('nav.menu') }}</RouterLink>
     </div>
 
     <div v-else class="layout">
-      <div class="paper sheet">
+      <div v-rise class="paper sheet">
         <table>
           <thead>
             <tr>
@@ -67,13 +67,12 @@ onMounted(async () => {
         </table>
       </div>
 
-      <aside class="paper summary">
-        <div class="stripes" aria-hidden="true" />
+      <aside v-rise class="paper summary">
         <div class="summary__body">
           <p class="summary__row"><span>{{ t('cart.subtotal') }}</span><strong class="num">{{ money(subtotalCents, locale) }}</strong></p>
           <p class="summary__note">{{ t('cart.deliveryNote') }}</p>
-          <RouterLink class="plate" :to="{ name: 'checkout', params: { locale } }">{{ t('cart.checkout') }}</RouterLink>
-          <RouterLink class="plate plate--outline" :to="{ name: 'menu', params: { locale } }">{{ t('cart.continue') }}</RouterLink>
+          <RouterLink class="btn" :to="{ name: 'checkout', params: { locale } }">{{ t('cart.checkout') }}</RouterLink>
+          <RouterLink class="btn btn--outline" :to="{ name: 'menu', params: { locale } }">{{ t('cart.continue') }}</RouterLink>
         </div>
       </aside>
     </div>
@@ -81,8 +80,8 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.notice--gold {
-  color: var(--gold);
+.notice--ochre {
+  color: var(--ochre);
   margin-bottom: var(--s5);
 }
 .empty {
@@ -94,8 +93,7 @@ onMounted(async () => {
   font-size: 1.1rem;
 }
 .empty__seal {
-  width: 140px;
-  color: var(--gold);
+  width: 220px;
 }
 .layout {
   display: grid;
@@ -115,15 +113,13 @@ th,
 td {
   padding: var(--s3) var(--s2);
   text-align: left;
-  border-bottom: 1px dashed rgb(22 40 92 / 0.4);
+  border-bottom: 1px dashed rgb(17 67 42 / 0.4);
   vertical-align: middle;
 }
 thead th {
   font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ultra);
-  border-bottom: 2px solid var(--ultra);
+  color: var(--glaze);
+  border-bottom: 2px solid var(--glaze);
 }
 tbody th a {
   font-weight: 600;
@@ -143,11 +139,11 @@ tbody th a:hover {
   border: 0;
   border-radius: 8px;
   background: none;
-  color: var(--ultra);
+  color: var(--glaze);
   cursor: pointer;
 }
 .icon-btn:hover {
-  background: rgb(22 40 92 / 0.08);
+  background: rgb(17 67 42 / 0.08);
 }
 .summary {
   position: sticky;
@@ -169,11 +165,11 @@ tbody th a:hover {
   font-family: var(--display);
   font-weight: 400;
   font-size: 2rem;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .summary__note {
   font-size: 0.9rem;
-  color: var(--ultra);
+  color: var(--glaze);
   margin-bottom: var(--s2);
 }
 @media (max-width: 860px) {
@@ -188,7 +184,7 @@ tbody th a:hover {
     grid-template-columns: 1fr auto;
     gap: var(--s2);
     padding-block: var(--s3);
-    border-bottom: 1px dashed rgb(22 40 92 / 0.4);
+    border-bottom: 1px dashed rgb(17 67 42 / 0.4);
   }
   tbody th,
   tbody td {

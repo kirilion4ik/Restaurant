@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { i18n, LOCALES } from './i18n.js'
+import { cover, uncover } from './motion/transition.js'
 import { auth, loadMe } from './store/auth.js'
-
 
 const routes = [
   { path: '', name: 'home', component: () => import('./views/HomeView.vue'), meta: { title: 'seo.home' } },
@@ -45,18 +45,18 @@ const routes = [
 ]
 
 function preferredLocale() {
-  const saved = localStorage.getItem('liepa_locale')
+  const saved = localStorage.getItem('polumysok_locale')
   if (LOCALES.includes(saved)) return saved
   const nav = navigator.language?.slice(0, 2)
-  return LOCALES.includes(nav) ? nav : 'lv'
+  return LOCALES.includes(nav) ? nav : 'uk'
 }
 
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', redirect: () => `/${preferredLocale()}` },
-    { path: '/:locale(lv|ru|en)', component: () => import('./views/ShellView.vue'), children: routes },
-    { path: '/:pathMatch(.*)*', redirect: (to) => `/lv/${to.params.pathMatch.join('/')}` }
+    { path: '/:locale(uk|en)', component: () => import('./views/ShellView.vue'), children: routes },
+    { path: '/:pathMatch(.*)*', redirect: (to) => `/uk/${to.params.pathMatch.join('/')}` }
   ],
   scrollBehavior(to, from, saved) {
     if (saved) return saved
@@ -65,20 +65,26 @@ export const router = createRouter({
   }
 })
 
-router.beforeEach(async (to) => {
+// Filters, menu sections and the language switch stay on the page, so they skip the glaze.
+const newPage = (to, from) => from.matched.length && !to.matched.some((r) => r.meta.admin) && (to.name !== from.name || to.params.slug !== from.params.slug)
+
+router.beforeEach(async (to, from) => {
+  if (newPage(to, from)) await cover()
   const locale = to.params.locale
   if (locale && i18n.global.locale.value !== locale) {
     i18n.global.locale.value = locale
-    localStorage.setItem('liepa_locale', locale)
+    localStorage.setItem('polumysok_locale', locale)
   }
-  document.documentElement.lang = locale || 'lv'
+  document.documentElement.lang = locale || 'uk'
   if (!auth.ready) await loadMe()
   const needsUser = to.matched.some((r) => r.meta.auth || r.meta.admin)
   if (needsUser && !auth.user) return { name: 'login', params: { locale }, query: { next: to.fullPath } }
   if (to.matched.some((r) => r.meta.admin) && auth.user.role !== 'admin') return { name: 'not-found', params: { locale, pathMatch: ['admin'] } }
 })
 
+router.onError(uncover)
 router.afterEach((to) => {
+  requestAnimationFrame(uncover)
   const t = i18n.global.t
   const key = [...to.matched].reverse().find((r) => r.meta.title)?.meta.title
   setSeo({ title: key ? t(key) : '', description: t('seo.description'), noindex: to.matched.some((r) => r.meta.noindex) })
@@ -99,10 +105,10 @@ export function setSeo({ title, description, noindex = false }) {
   document.title = title ? `${title} · ${t('brand.name')}` : `${t('brand.name')} · ${t('brand.tagline')}`
   if (description) setMeta('meta[name="description"]', 'meta', { name: 'description', content: description })
   setMeta('meta[name="robots"]', 'meta', { name: 'robots', content: noindex ? 'noindex' : 'index,follow' })
-  const path = router.currentRoute.value.fullPath.replace(/^\/(lv|ru|en)/, '')
+  const path = router.currentRoute.value.fullPath.replace(/^\/(uk|en)/, '')
   setMeta('link[rel="canonical"]', 'link', { rel: 'canonical', href: `${location.origin}${router.currentRoute.value.path}` })
   for (const l of LOCALES) {
     setMeta(`link[hreflang="${l}"]`, 'link', { rel: 'alternate', hreflang: l, href: `${location.origin}/${l}${path}` })
   }
-  setMeta('link[hreflang="x-default"]', 'link', { rel: 'alternate', hreflang: 'x-default', href: `${location.origin}/lv${path}` })
+  setMeta('link[hreflang="x-default"]', 'link', { rel: 'alternate', hreflang: 'x-default', href: `${location.origin}/uk${path}` })
 }

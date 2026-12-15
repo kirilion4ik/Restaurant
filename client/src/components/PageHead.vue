@@ -4,26 +4,24 @@ defineProps({ title: { type: String, required: true }, lead: String })
 
 <template>
   <header class="head page">
-    <h1>{{ title }}</h1>
-    <p v-if="lead">{{ lead }}</p>
+    <h1 :key="title" v-letters>{{ title }}</h1>
+    <p v-if="lead" v-rise>{{ lead }}</p>
     <slot />
   </header>
 </template>
 
 <style scoped>
 .head {
-  padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--s6);
-  border-bottom: 1px solid rgb(233 185 73 / 0.5);
-  margin-bottom: var(--s7);
+  padding-block: calc(var(--bar) + clamp(2rem, 6vw, 5rem)) clamp(2rem, 4vw, 3.5rem);
 }
 h1 {
-  font-size: clamp(2.6rem, 7vw, 5rem);
-  color: var(--gold);
-  text-transform: uppercase;
+  font-size: clamp(2.3rem, 7.5vw, 6rem);
+  color: var(--ochre);
+  overflow-wrap: anywhere;
 }
 p {
   margin-top: var(--s4);
   max-width: 60ch;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
 }
 </style>

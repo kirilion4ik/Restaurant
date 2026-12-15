@@ -9,7 +9,7 @@ const { locale, t, tm, rt } = useI18n()
 <template>
   <PageHead :title="t('faq.title')" />
   <div class="page wrap">
-    <div class="paper list">
+    <div v-rise class="paper list">
       <details v-for="(item, i) in tm('faq.items')" :key="i">
         <summary>{{ rt(item.q) }}</summary>
         <p>{{ rt(item.a) }}</p>
@@ -31,7 +31,7 @@ const { locale, t, tm, rt } = useI18n()
   box-shadow: var(--shadow-lift);
 }
 details {
-  border-bottom: 1px dashed rgb(22 40 92 / 0.45);
+  border-bottom: 1px dashed rgb(17 67 42 / 0.45);
 }
 details:last-child {
   border-bottom: 0;
@@ -44,7 +44,7 @@ summary {
   padding-block: var(--s4);
   font-family: var(--display);
   font-size: 1.35rem;
-  color: var(--ultra);
+  color: var(--glaze);
   cursor: pointer;
   list-style: none;
 }
@@ -56,8 +56,8 @@ summary::after {
   flex: none;
   width: 12px;
   height: 12px;
-  border-right: 2px solid var(--ultra);
-  border-bottom: 2px solid var(--ultra);
+  border-right: 2px solid var(--glaze);
+  border-bottom: 2px solid var(--glaze);
   transform: rotate(45deg);
   transition: transform 0.3s var(--ease-out);
 }
@@ -74,7 +74,7 @@ details p {
   margin-top: var(--s5);
 }
 .more a {
-  color: var(--gold);
+  color: var(--ochre);
   font-weight: 600;
 }
 </style>

@@ -9,13 +9,13 @@ import AppIcon from '../components/AppIcon.vue'
 
 const { locale, t, te } = useI18n()
 
-const rigaToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Riga' }).format(new Date())
+const kyivToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' }).format(new Date())
 const plusDays = (iso, n) => {
   const d = new Date(`${iso}T12:00:00Z`)
   d.setUTCDate(d.getUTCDate() + n)
   return d.toISOString().slice(0, 10)
 }
-const minDate = rigaToday()
+const minDate = kyivToday()
 const maxDate = plusDays(minDate, 59)
 const times = []
 for (let h = 12; h <= 21; h++) times.push(`${String(h).padStart(2, '0')}:00`, `${String(h).padStart(2, '0')}:30`)
@@ -71,17 +71,15 @@ const err = (k) => errors[k] && t(`fields.${errors[k]}`)
 <template>
   <PageHead :title="t('reserve.title')" :lead="t('reserve.intro')" />
   <div class="page wrap">
-    <div v-if="done" class="paper card done" role="status">
-      <div class="stripes" aria-hidden="true" />
+    <div v-if="done" v-rise class="paper card done" role="status">
       <div class="card__body">
         <h2><AppIcon name="check" :size="28" />{{ t('reserve.success') }}</h2>
         <p>{{ doneText }}</p>
-        <button class="plate plate--outline" type="button" @click="done = null">{{ t('reserve.again') }}</button>
+        <button class="btn btn--outline" type="button" @click="done = null">{{ t('reserve.again') }}</button>
       </div>
     </div>
 
-    <form v-else class="paper card" novalidate @submit.prevent="submit">
-      <div class="stripes" aria-hidden="true" />
+    <form v-else v-rise class="paper card" novalidate @submit.prevent="submit">
       <div class="card__body">
         <div class="when">
           <label class="field">
@@ -128,7 +126,7 @@ const err = (k) => errors[k] && t(`fields.${errors[k]}`)
         </label>
 
         <p v-if="formError" class="notice notice--error" role="alert">{{ t(`reserve.errors.${formError}`) }}</p>
-        <button class="plate" type="submit" :disabled="sending">{{ sending ? t('reserve.sending') : t('reserve.submit') }}</button>
+        <button class="btn" type="submit" :disabled="sending">{{ sending ? t('reserve.sending') : t('reserve.submit') }}</button>
       </div>
     </form>
   </div>
@@ -147,7 +145,7 @@ const err = (k) => errors[k] && t(`fields.${errors[k]}`)
   padding: clamp(1.5rem, 4vw, 2.75rem);
   justify-items: stretch;
 }
-.card__body > .plate {
+.card__body > .btn {
   justify-self: start;
 }
 .when {
@@ -163,17 +161,16 @@ const err = (k) => errors[k] && t(`fields.${errors[k]}`)
 .note {
   margin-top: calc(var(--s3) * -1);
   font-size: 0.9rem;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .done h2 {
   display: flex;
   align-items: center;
   gap: var(--s3);
   font-size: 2rem;
-  text-transform: uppercase;
-  color: var(--ultra);
+  color: var(--glaze);
 }
-.done .plate {
+.done .btn {
   justify-self: start;
 }
 @media (max-width: 720px) {

@@ -1,12 +1,15 @@
 
 <script setup>
-import { ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { LOCALES } from '../i18n.js'
 import { auth } from '../store/auth.js'
 import { cart, cartCount } from '../store/cart.js'
 import AppIcon from './AppIcon.vue'
+import { ScrollTrigger } from '../motion/index.js'
+
+const LANG_LABEL = { uk: 'УКР', en: 'ENG' }
 
 const { locale, t } = useI18n()
 const route = useRoute()
@@ -27,6 +30,18 @@ watch(cartCount, (n, old) => {
   }
 })
 
+// Leaves on the way down, returns on the way up.
+const hidden = ref(false)
+let trigger
+onMounted(() => {
+  trigger = ScrollTrigger.create({
+    start: 0,
+    end: 'max',
+    onUpdate: (self) => (hidden.value = self.direction === 1 && self.scroll() > 400 && !menuOpen.value && !searchOpen.value)
+  })
+})
+onUnmounted(() => trigger.kill())
+
 const links = [
   ['menu', 'nav.menu'],
   ['reserve', 'nav.reserve'],
@@ -45,10 +60,14 @@ function search() {
 </script>
 
 <template>
-  <header class="header">
+  <header class="header" :class="{ 'header--hidden': hidden }" @focusin="hidden = false">
     <div class="header__bar page">
       <RouterLink class="header__logo" :to="{ name: 'home', params: { locale } }">
-        <span class="header__mark" aria-hidden="true">L</span>
+        <svg class="header__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14.5" fill="var(--ochre)" stroke="var(--umber)" stroke-width="2" />
+          <circle class="header__ring" cx="16" cy="16" r="11" fill="none" stroke="var(--copper)" stroke-width="2.5" stroke-dasharray="3.2 2.56" />
+          <circle cx="16" cy="16" r="7.5" fill="var(--beet)" stroke="var(--umber)" stroke-width="2" />
+        </svg>
         <span>{{ t('brand.name') }}</span>
       </RouterLink>
 
@@ -62,7 +81,7 @@ function search() {
             :aria-pressed="l === locale"
             :lang="l"
             @click="switchTo(l)"
-          >{{ l.toUpperCase() }}</button>
+          >{{ LANG_LABEL[l] }}</button>
         </div>
       </nav>
 
@@ -78,7 +97,8 @@ function search() {
           <AppIcon name="user" />
         </RouterLink>
         <button
-          class="plate plate--small header__cart"
+          data-cart-target
+          class="btn btn--small header__cart"
           :class="{ bump }"
           type="button"
           :aria-expanded="cart.open"
@@ -99,97 +119,105 @@ function search() {
     <form v-if="searchOpen" class="header__search page" role="search" @submit.prevent="search">
       <label class="visually-hidden" for="site-search">{{ t('nav.search') }}</label>
       <input id="site-search" v-model="query" type="search" :placeholder="t('search.placeholder')" autofocus />
-      <button class="plate plate--small plate--gold" type="submit">{{ t('search.submit') }}</button>
+      <button class="btn btn--small btn--glaze" type="submit">{{ t('search.submit') }}</button>
     </form>
   </header>
 </template>
 
 <style scoped>
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--ultra);
-  border-bottom: 3px double var(--gold);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  padding-top: 14px;
+  color: var(--umber);
+  pointer-events: none;
+  transition: transform 0.6s var(--ease-out);
+}
+.header--hidden {
+  transform: translateY(-140%);
+}
+.header__bar,
+.header__search {
+  pointer-events: auto;
+  background: var(--engobe);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
 }
 .header__bar {
   display: flex;
   align-items: center;
-  gap: var(--s5);
-  height: 68px;
+  gap: var(--s4);
+  height: 64px;
+  padding-inline: var(--s3) var(--s2);
 }
 .header__logo {
   display: inline-flex;
   align-items: center;
-  gap: var(--s2);
+  gap: var(--s3);
   font-family: var(--display);
-  font-size: 1.6rem;
-  color: var(--gold);
+  font-size: 1.25rem;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 .header__mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1.5px solid var(--gold);
-  outline: 1px solid var(--gold);
-  outline-offset: 2px;
-  font-size: 1.15rem;
+  width: 42px;
+  height: 42px;
+}
+.header__ring {
+  transform-origin: center;
+  transition: transform 0.9s var(--ease-out);
+}
+.header__logo:hover .header__ring {
+  transform: rotate(180deg);
 }
 .header__nav {
   display: flex;
   align-items: center;
-  gap: var(--s2);
+  gap: var(--s1);
   margin-left: auto;
-  align-self: stretch;
-  align-items: end;
 }
 .header__nav > a {
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  font-weight: 500;
+  white-space: nowrap;
   text-decoration: none;
-  padding: var(--s2) var(--s3);
-  border: 1px solid var(--gold);
-  border-bottom: 0;
-  border-radius: 6px 6px 0 0;
-  box-shadow: inset 0 0 0 2px var(--ultra), inset 0 0 0 3px var(--gold);
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.25s, color 0.25s;
 }
 .header__nav > a:hover {
-  color: var(--gold);
+  background: rgb(242 177 52 / 0.45);
 }
 .header__nav > a.router-link-active {
-  background: var(--carmine);
-  color: var(--paper);
+  background: var(--glaze);
+  color: var(--engobe);
 }
 .header__langs {
   display: flex;
-  border: 1px solid rgb(233 185 73 / 0.6);
-  border-radius: 6px;
+  margin-left: var(--s2);
 }
 .header__langs button {
-  min-width: 40px;
-  min-height: 34px;
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
+  border-radius: 999px;
   background: none;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  color: rgb(43 23 16 / 0.72);
   cursor: pointer;
 }
+.header__langs button:hover {
+  color: var(--umber);
+}
 .header__langs button[aria-pressed='true'] {
-  background: var(--gold);
-  color: var(--ink);
+  color: var(--beet);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 .header__tools {
   display: flex;
   align-items: center;
-  gap: var(--s1);
 }
 .tool {
   display: grid;
@@ -197,14 +225,18 @@ function search() {
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 50%;
   background: none;
   cursor: pointer;
 }
 .tool:hover {
-  color: var(--gold);
+  background: rgb(242 177 52 / 0.45);
 }
 .header__cart {
+  --btn-bg: var(--beet);
+  --btn-fg: var(--engobe);
+  --btn-pour: var(--ochre);
+  min-height: 48px;
   margin-left: var(--s2);
 }
 .header__burger {
@@ -213,18 +245,28 @@ function search() {
 .header__search {
   display: flex;
   gap: var(--s2);
-  padding-block: 0 var(--s3);
+  margin-top: var(--s2);
+  padding: var(--s2);
+  animation: drop 0.5s var(--ease-out);
+}
+@keyframes drop {
+  from { transform: translateY(-20px); opacity: 0; }
 }
 .header__search input {
   flex: 1;
+  min-width: 0;
   min-height: 44px;
-  padding: 0 var(--s4);
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-  background: rgb(244 238 226 / 0.08);
+  padding: 0 var(--s5);
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  caret-color: var(--beet);
 }
 .header__search input::placeholder {
-  color: rgb(244 238 226 / 0.72);
+  color: rgb(43 23 16 / 0.72);
+}
+.header :focus-visible {
+  outline-color: var(--beet);
 }
 .bump {
   animation: bump 0.5s var(--ease-out);
@@ -233,39 +275,45 @@ function search() {
   30% { transform: scale(1.14); }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .header__burger {
     display: grid;
   }
+  .header__tools {
+    margin-left: auto;
+  }
   .header__nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    pointer-events: auto;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: var(--s3) var(--s5) var(--s5);
-    background: var(--ultra);
-    border-bottom: 1px solid var(--gold);
-    clip-path: inset(0 0 100% 0);
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--s2);
+    padding: 100px var(--s5) var(--s6);
+    background: var(--ochre);
+    clip-path: circle(0 at calc(100% - 46px) 46px);
     visibility: hidden;
-    transition: clip-path 0.4s var(--ease-out), visibility 0s 0.4s;
+    transition: clip-path 0.7s var(--ease-out), visibility 0s 0.7s;
   }
   .header__nav.open {
-    clip-path: inset(0);
+    clip-path: circle(150% at calc(100% - 46px) 46px);
     visibility: visible;
-    transition: clip-path 0.4s var(--ease-out);
+    transition: clip-path 0.7s var(--ease-out);
   }
   .header__nav > a {
-    padding-block: var(--s3);
-    border-bottom: 1px solid rgb(233 185 73 / 0.25);
+    padding: var(--s2) var(--s4);
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 7vw, 2.6rem);
+    white-space: normal;
   }
   .header__langs {
-    margin-top: var(--s4);
-    align-self: flex-start;
+    margin: var(--s4) 0 0 var(--s2);
   }
-  .header__logo span:last-child {
+}
+@media (max-width: 460px) {
+  .header__logo span {
     display: none;
   }
 }

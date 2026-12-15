@@ -6,7 +6,7 @@ import path from 'node:path'
 import { db } from '../db.js'
 import { requireAdmin } from '../auth.js'
 import { str, int, bool, money, localized, slug, oneOf, HttpError } from '../validate.js'
-import { DISH_FIELDS, loc, ORDER_STATUSES, RESERVATION_STATUSES } from '../sql.js'
+import { DISH_FIELDS, loc, LOCALES, ORDER_STATUSES, RESERVATION_STATUSES } from '../sql.js'
 import { UPLOAD_DIR } from '../app.js'
 
 export const adminRoutes = Router()
@@ -47,15 +47,15 @@ function categoryBody(b) {
 
 adminRoutes.post('/categories', async (req, res) => {
   const { rows } = await db.query(
-    `INSERT INTO categories (slug, name_lv, name_ru, name_en, description_lv, description_ru, description_en, sort_order, is_active)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`, categoryBody(req.body))
+    `INSERT INTO categories (slug, name_uk, name_en, description_uk, description_en, sort_order, is_active)
+     VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id`, categoryBody(req.body))
   res.status(201).json(rows[0])
 })
 
 adminRoutes.put('/categories/:id', async (req, res) => {
   const { rowCount, affectedRows } = await db.query(
-    `UPDATE categories SET slug=$2, name_lv=$3, name_ru=$4, name_en=$5, description_lv=$6, description_ru=$7,
-            description_en=$8, sort_order=$9, is_active=$10 WHERE id=$1`, [id(req), ...categoryBody(req.body)])
+    `UPDATE categories SET slug=$2, name_uk=$3, name_en=$4, description_uk=$5, description_en=$6,
+            sort_order=$7, is_active=$8 WHERE id=$1`, [id(req), ...categoryBody(req.body)])
   if (!(rowCount ?? affectedRows)) throw new HttpError(404, 'not_found')
   res.status(204).end()
 })
@@ -92,17 +92,17 @@ function dishBody(b) {
 
 adminRoutes.post('/dishes', async (req, res) => {
   const { rows } = await db.query(
-    `INSERT INTO dishes (category_id, slug, sku, name_lv, name_ru, name_en, description_lv, description_ru, description_en,
+    `INSERT INTO dishes (category_id, slug, sku, name_uk, name_en, description_uk, description_en,
        price, weight_g, allergens, is_vegetarian, is_available, is_featured, sort_order)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) RETURNING id`, dishBody(req.body))
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING id`, dishBody(req.body))
   res.status(201).json(rows[0])
 })
 
 adminRoutes.put('/dishes/:id', async (req, res) => {
   const r = await db.query(
-    `UPDATE dishes SET category_id=$2, slug=$3, sku=$4, name_lv=$5, name_ru=$6, name_en=$7, description_lv=$8,
-       description_ru=$9, description_en=$10, price=$11, weight_g=$12, allergens=$13, is_vegetarian=$14,
-       is_available=$15, is_featured=$16, sort_order=$17, updated_at=now() WHERE id=$1`, [id(req), ...dishBody(req.body)])
+    `UPDATE dishes SET category_id=$2, slug=$3, sku=$4, name_uk=$5, name_en=$6, description_uk=$7,
+       description_en=$8, price=$9, weight_g=$10, allergens=$11, is_vegetarian=$12,
+       is_available=$13, is_featured=$14, sort_order=$15, updated_at=now() WHERE id=$1`, [id(req), ...dishBody(req.body)])
   if (!(r.rowCount ?? r.affectedRows)) throw new HttpError(404, 'not_found')
   res.status(204).end()
 })
@@ -229,7 +229,7 @@ adminRoutes.get('/settings', async (_req, res) => {
   res.json(Object.fromEntries(rows.map((r) => [r.key, r.value])))
 })
 
-const lang = (b, f, opts) => Object.fromEntries(['lv', 'ru', 'en'].map((l, i) => [l, localized(b, f, opts)[i]]))
+const lang = (b, f, opts) => Object.fromEntries(LOCALES.map((l, i) => [l, localized(b, f, opts)[i]]))
 
 const SETTINGS = {
   contacts: (b) => ({
@@ -269,7 +269,7 @@ adminRoutes.get('/methods', async (_req, res) => {
 
 adminRoutes.put('/delivery-methods/:id', async (req, res) => {
   await db.query(
-    `UPDATE delivery_methods SET name_lv=$2, name_ru=$3, name_en=$4, price=$5, min_order=$6, is_active=$7 WHERE id=$1`,
+    `UPDATE delivery_methods SET name_uk=$2, name_en=$3, price=$4, min_order=$5, is_active=$6 WHERE id=$1`,
     [id(req), ...localized(req.body, 'name', { min: 1, max: 120 }), money(req.body, 'price'), money(req.body, 'min_order'), bool(req.body, 'is_active')])
   res.status(204).end()
 })
@@ -279,7 +279,7 @@ adminRoutes.put('/payment-methods/:id', async (req, res) => {
   const pm = (await db.query('SELECT requires_integration FROM payment_methods WHERE id = $1', [id(req)])).rows[0]
   if (!pm) throw new HttpError(404, 'not_found')
   if (active && pm.requires_integration) throw new HttpError(400, 'integration_required')
-  await db.query('UPDATE payment_methods SET name_lv=$2, name_ru=$3, name_en=$4, is_active=$5 WHERE id=$1',
+  await db.query('UPDATE payment_methods SET name_uk=$2, name_en=$3, is_active=$4 WHERE id=$1',
     [id(req), ...localized(req.body, 'name', { min: 1, max: 120 }), active])
   res.status(204).end()
 })

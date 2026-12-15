@@ -1,3 +1,5 @@
+import { LOCALES } from './sql.js'
+
 export class HttpError extends Error {
   constructor(status, code, details) {
     super(code)
@@ -58,7 +60,7 @@ export function money(body, field) {
 export function localized(body, field, opts) {
   const v = body?.[field]
   if (!v || typeof v !== 'object') throw bad(field)
-  return ['lv', 'ru', 'en'].map((l) => {
+  return LOCALES.map((l) => {
     try { return str(v, l, opts) } catch { throw bad(`${field}.${l}`) }
   })
 }

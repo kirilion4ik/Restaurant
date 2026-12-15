@@ -55,21 +55,17 @@ async function signOut() {
   flex-direction: column;
   gap: var(--s2);
   padding: var(--s5) var(--s4);
-  border-right: 1px solid var(--gold);
+  border-right: 1px solid var(--ochre);
   overflow-y: auto;
 }
 .side__logo {
   font-family: var(--display);
   font-size: 1.8rem;
-  color: var(--gold);
-  text-transform: uppercase;
+  color: var(--ochre);
   text-decoration: none;
-  letter-spacing: 0.08em;
 }
 .side__sub {
   font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   margin-bottom: var(--s4);
 }
 nav {
@@ -83,12 +79,12 @@ nav a {
   font-weight: 500;
 }
 nav a:hover {
-  background: rgb(233 185 73 / 0.12);
+  background: rgb(242 177 52 / 0.12);
 }
 nav a.router-link-active:not(.exact),
 nav a.exact.router-link-exact-active {
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--ochre);
+  color: var(--umber);
 }
 .side__foot {
   margin-top: auto;
@@ -106,7 +102,7 @@ nav a.exact.router-link-exact-active {
   background: none;
   padding: var(--s1) 0;
   cursor: pointer;
-  color: var(--gold);
+  color: var(--ochre);
   font-weight: 600;
   text-align: left;
 }

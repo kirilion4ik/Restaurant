@@ -58,7 +58,7 @@ async function savePayment(m) {
           <label class="field"><span class="field__label">{{ t('admin.methods.minOrder') }}</span><input v-model="m.min_order" class="input num" inputmode="decimal" required /></label>
         </div>
         <label class="a-check"><input v-model="m.is_active" type="checkbox" />{{ t('admin.methods.active') }}</label>
-        <button class="plate plate--ultra plate--small" type="submit">{{ t('common.save') }}</button>
+        <button class="btn btn--glaze btn--small" type="submit">{{ t('common.save') }}</button>
       </form>
     </section>
     <section>
@@ -68,7 +68,7 @@ async function savePayment(m) {
         <LangFields v-model="m.name" :label="t('admin.methods.name')" required :max="120" />
         <p v-if="m.requires_integration" class="integration">{{ t('admin.methods.integration') }}</p>
         <label class="a-check"><input v-model="m.is_active" type="checkbox" :disabled="m.requires_integration" />{{ t('admin.methods.active') }}</label>
-        <button class="plate plate--ultra plate--small" type="submit">{{ t('common.save') }}</button>
+        <button class="btn btn--glaze btn--small" type="submit">{{ t('common.save') }}</button>
       </form>
     </section>
   </div>
@@ -87,22 +87,20 @@ section {
 }
 .sub {
   font-size: 1.4rem;
-  text-transform: uppercase;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .code {
   font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .integration {
   padding: var(--s3);
-  border: 1px dashed var(--carmine);
-  color: var(--carmine);
+  border: 1px dashed var(--beet);
+  color: var(--beet);
   font-size: 0.9rem;
 }
-.a-form > .plate {
+.a-form > .btn {
   justify-self: start;
 }
 @media (max-width: 1100px) {

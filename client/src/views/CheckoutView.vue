@@ -107,12 +107,12 @@ const fieldError = (name) => errors[name] && t(`fields.${errors[name]}`)
 
     <div v-else-if="!cart.items.length" class="empty">
       <p>{{ t('checkout.emptyCart') }}</p>
-      <RouterLink class="plate" :to="{ name: 'menu', params: { locale } }">{{ t('nav.menu') }}</RouterLink>
+      <RouterLink class="btn" :to="{ name: 'menu', params: { locale } }">{{ t('nav.menu') }}</RouterLink>
     </div>
 
     <form v-else class="layout" novalidate @submit.prevent="place">
       <div class="stations">
-        <p v-if="removed.length" class="notice notice--gold" role="status">
+        <p v-if="removed.length" class="notice notice--ochre" role="status">
           {{ t('cart.removedNotice', { names: removed.map((i) => tr(i.name, locale)).join(', ') }) }}
         </p>
         <p v-if="!auth.user" class="hint">
@@ -195,8 +195,7 @@ const fieldError = (name) => errors[name] && t(`fields.${errors[name]}`)
         </fieldset>
       </div>
 
-      <aside class="paper summary" aria-labelledby="summary-title">
-        <div class="stripes" aria-hidden="true" />
+      <aside v-rise class="paper summary" aria-labelledby="summary-title">
         <div class="summary__body">
           <h2 id="summary-title">{{ t('checkout.summary') }}</h2>
           <ul>
@@ -212,7 +211,7 @@ const fieldError = (name) => errors[name] && t(`fields.${errors[name]}`)
           <p v-if="belowMin" class="field__error" role="alert">{{ t('checkout.minOrder', { sum: money(toCents(delivery.min_order), locale) }) }}</p>
           <p v-if="formError" class="notice notice--error" role="alert">{{ t(`checkout.errors.${formError}`) }}</p>
 
-          <button class="plate" type="submit" :disabled="sending || belowMin">
+          <button class="btn" type="submit" :disabled="sending || belowMin">
             <AppIcon name="check" :size="18" />{{ sending ? t('checkout.placing') : t('checkout.place') }}
           </button>
           <i18n-t keypath="checkout.agree" tag="p" class="agree">
@@ -243,11 +242,11 @@ const fieldError = (name) => errors[name] && t(`fields.${errors[name]}`)
   gap: var(--s5);
 }
 .hint a {
-  color: var(--gold);
+  color: var(--ochre);
   font-weight: 600;
 }
-.notice--gold {
-  color: var(--gold);
+.notice--ochre {
+  color: var(--ochre);
 }
 .station {
   margin: 0;
@@ -264,8 +263,7 @@ const fieldError = (name) => errors[name] && t(`fields.${errors[name]}`)
   gap: var(--s3);
   font-family: var(--display);
   font-size: 1.6rem;
-  text-transform: uppercase;
-  color: var(--ultra);
+  color: var(--glaze);
   margin-bottom: var(--s2);
 }
 .station legend + * {
@@ -276,8 +274,8 @@ const fieldError = (name) => errors[name] && t(`fields.${errors[name]}`)
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1.5px solid var(--ultra);
-  outline: 1px solid var(--ultra);
+  border: 1.5px solid var(--glaze);
+  outline: 1px solid var(--glaze);
   outline-offset: 2px;
   font-size: 1.3rem;
 }
@@ -296,39 +294,39 @@ const fieldError = (name) => errors[name] && t(`fields.${errors[name]}`)
   align-items: center;
   gap: var(--s1) var(--s3);
   padding: var(--s4);
-  border: 1px solid rgb(22 40 92 / 0.45);
+  border: 1px solid rgb(17 67 42 / 0.45);
   border-radius: 8px;
   cursor: pointer;
   transition: border-color 0.2s, background-color 0.2s;
 }
 .choice:hover {
-  border-color: var(--ultra);
+  border-color: var(--glaze);
 }
 .choice.on {
-  border-color: var(--ultra);
-  background: rgb(22 40 92 / 0.06);
-  box-shadow: inset 0 0 0 1px var(--ultra);
+  border-color: var(--glaze);
+  background: rgb(17 67 42 / 0.06);
+  box-shadow: inset 0 0 0 1px var(--glaze);
 }
 .choice input {
   width: 20px;
   height: 20px;
-  accent-color: var(--carmine);
+  accent-color: var(--beet);
 }
 .choice__name {
   font-weight: 600;
 }
 .choice__price {
   font-weight: 600;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .choice__note {
   grid-column: 2 / -1;
   font-size: 0.85rem;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .note {
   font-size: 0.9rem;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .summary {
   position: sticky;
@@ -342,8 +340,7 @@ const fieldError = (name) => errors[name] && t(`fields.${errors[name]}`)
 }
 .summary h2 {
   font-size: 1.6rem;
-  text-transform: uppercase;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .summary ul {
   list-style: none;
@@ -351,7 +348,7 @@ const fieldError = (name) => errors[name] && t(`fields.${errors[name]}`)
   padding: 0 0 var(--s3);
   display: grid;
   gap: var(--s2);
-  border-bottom: 1px dashed rgb(22 40 92 / 0.45);
+  border-bottom: 1px dashed rgb(17 67 42 / 0.45);
 }
 .summary li,
 .row {
@@ -362,14 +359,14 @@ const fieldError = (name) => errors[name] && t(`fields.${errors[name]}`)
 .total {
   align-items: baseline;
   padding-top: var(--s3);
-  border-top: 2px solid var(--ultra);
+  border-top: 2px solid var(--glaze);
   font-weight: 600;
 }
 .total strong {
   font-family: var(--display);
   font-weight: 400;
   font-size: 2rem;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .agree {
   font-size: 0.82rem;

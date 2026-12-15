@@ -8,7 +8,7 @@ export const orderRoutes = Router()
 
 orderRoutes.post('/orders', rateLimit(20, 15 * 60e3), async (req, res) => {
   const b = req.body
-  const locale = LOCALES.includes(b.locale) ? b.locale : 'lv'
+  const locale = LOCALES.includes(b.locale) ? b.locale : 'uk'
   const customer = {
     first: str(b, 'first_name', { min: 1, max: 80 }),
     last: str(b, 'last_name', { min: 1, max: 80 }),
@@ -74,7 +74,7 @@ orderRoutes.post('/orders', rateLimit(20, 15 * 60e3), async (req, res) => {
 
 export const reservationRoutes = Router()
 
-// Opening hours for bookings, Riga time. shortcut: fixed hours, move to site_settings if they start changing.
+// Opening hours for bookings, Kyiv time. shortcut: fixed hours, move to site_settings if they start changing.
 const FIRST_SLOT = 12
 const LAST_SLOT = 21
 
@@ -83,9 +83,9 @@ reservationRoutes.post('/reservations', rateLimit(10, 15 * 60e3), async (req, re
   const when = str(b, 'reserved_at', { min: 16, max: 16 })
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:(00|30)$/.test(when)) throw new HttpError(400, 'invalid_field', { field: 'reserved_at' })
   const check = (await db.query(
-    `SELECT ($1::timestamp AT TIME ZONE 'Europe/Riga') AS at,
-            ($1::timestamp AT TIME ZONE 'Europe/Riga') > now() + interval '1 hour' AS future,
-            ($1::timestamp AT TIME ZONE 'Europe/Riga') < now() + interval '60 days' AS near,
+    `SELECT ($1::timestamp AT TIME ZONE 'Europe/Kyiv') AS at,
+            ($1::timestamp AT TIME ZONE 'Europe/Kyiv') > now() + interval '1 hour' AS future,
+            ($1::timestamp AT TIME ZONE 'Europe/Kyiv') < now() + interval '60 days' AS near,
             extract(hour FROM $1::timestamp)::int AS hour`, [when])).rows[0]
   if (!check.future || !check.near || check.hour < FIRST_SLOT || check.hour > LAST_SLOT) {
     throw new HttpError(400, 'invalid_field', { field: 'reserved_at' })

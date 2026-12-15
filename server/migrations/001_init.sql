@@ -27,7 +27,7 @@ CREATE TABLE addresses (
   id serial PRIMARY KEY,
   user_id integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   street text NOT NULL CHECK (length(street) BETWEEN 3 AND 200),
-  city text NOT NULL DEFAULT 'Rīga' CHECK (length(city) <= 80),
+  city text NOT NULL DEFAULT 'Київ' CHECK (length(city) <= 80),
   postal_code text NOT NULL DEFAULT '' CHECK (length(postal_code) <= 16),
   is_default boolean NOT NULL DEFAULT false
 );
@@ -36,11 +36,9 @@ CREATE INDEX addresses_user_idx ON addresses(user_id);
 CREATE TABLE categories (
   id serial PRIMARY KEY,
   slug text NOT NULL UNIQUE CHECK (slug ~ '^[a-z0-9-]+$'),
-  name_lv text NOT NULL,
-  name_ru text NOT NULL,
+  name_uk text NOT NULL,
   name_en text NOT NULL,
-  description_lv text NOT NULL DEFAULT '',
-  description_ru text NOT NULL DEFAULT '',
+  description_uk text NOT NULL DEFAULT '',
   description_en text NOT NULL DEFAULT '',
   sort_order integer NOT NULL DEFAULT 0,
   is_active boolean NOT NULL DEFAULT true
@@ -51,11 +49,9 @@ CREATE TABLE dishes (
   category_id integer NOT NULL REFERENCES categories(id) ON DELETE RESTRICT,
   slug text NOT NULL UNIQUE CHECK (slug ~ '^[a-z0-9-]+$'),
   sku text NOT NULL UNIQUE CHECK (length(sku) BETWEEN 2 AND 32),
-  name_lv text NOT NULL,
-  name_ru text NOT NULL,
+  name_uk text NOT NULL,
   name_en text NOT NULL,
-  description_lv text NOT NULL DEFAULT '',
-  description_ru text NOT NULL DEFAULT '',
+  description_uk text NOT NULL DEFAULT '',
   description_en text NOT NULL DEFAULT '',
   price numeric(10,2) NOT NULL CHECK (price >= 0),
   weight_g integer CHECK (weight_g > 0),
@@ -94,8 +90,7 @@ CREATE TABLE cart_items (
 CREATE TABLE delivery_methods (
   id serial PRIMARY KEY,
   code text NOT NULL UNIQUE,
-  name_lv text NOT NULL,
-  name_ru text NOT NULL,
+  name_uk text NOT NULL,
   name_en text NOT NULL,
   price numeric(10,2) NOT NULL DEFAULT 0 CHECK (price >= 0),
   min_order numeric(10,2) NOT NULL DEFAULT 0 CHECK (min_order >= 0),
@@ -107,8 +102,7 @@ CREATE TABLE delivery_methods (
 CREATE TABLE payment_methods (
   id serial PRIMARY KEY,
   code text NOT NULL UNIQUE,
-  name_lv text NOT NULL,
-  name_ru text NOT NULL,
+  name_uk text NOT NULL,
   name_en text NOT NULL,
   -- online providers stay inactive until an integration is configured
   requires_integration boolean NOT NULL DEFAULT false,
@@ -132,7 +126,7 @@ CREATE TABLE orders (
   subtotal numeric(10,2) NOT NULL CHECK (subtotal >= 0),
   delivery_price numeric(10,2) NOT NULL CHECK (delivery_price >= 0),
   total numeric(10,2) NOT NULL CHECK (total >= 0),
-  locale text NOT NULL DEFAULT 'lv' CHECK (locale IN ('lv','ru','en')),
+  locale text NOT NULL DEFAULT 'uk' CHECK (locale IN ('uk','en')),
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );

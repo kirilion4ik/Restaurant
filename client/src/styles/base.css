@@ -1,25 +1,25 @@
-@import '@fontsource/kelly-slab/latin.css';
-@import '@fontsource/kelly-slab/latin-ext.css';
-@import '@fontsource/kelly-slab/cyrillic.css';
+@import '@fontsource/dela-gothic-one/latin.css';
+@import '@fontsource/dela-gothic-one/cyrillic.css';
 @import '@fontsource/golos-text/latin-400.css';
-@import '@fontsource/golos-text/latin-500.css';
-@import '@fontsource/golos-text/latin-600.css';
-@import '@fontsource/golos-text/latin-ext-400.css';
-@import '@fontsource/golos-text/latin-ext-500.css';
-@import '@fontsource/golos-text/latin-ext-600.css';
 @import '@fontsource/golos-text/cyrillic-400.css';
+@import '@fontsource/golos-text/cyrillic-ext-400.css';
+@import '@fontsource/golos-text/latin-500.css';
 @import '@fontsource/golos-text/cyrillic-500.css';
+@import '@fontsource/golos-text/cyrillic-ext-500.css';
+@import '@fontsource/golos-text/latin-600.css';
 @import '@fontsource/golos-text/cyrillic-600.css';
+@import '@fontsource/golos-text/cyrillic-ext-600.css';
 
 :root {
-  /* three spot inks plus printed stock and key ink */
-  --ultra: #16285c;
-  --gold: #e9b949;
-  --carmine: #b3202a;
-  --paper: #f4eee2;
-  --ink: #1a1414;
+  /* Kosiv ceramics: glazed green ground, white engobe, ochre, manganese brown, beetroot */
+  --glaze: #11432a;
+  --copper: #1f7a43;
+  --ochre: #f2b134;
+  --beet: #9e1b32;
+  --engobe: #fffaec;
+  --umber: #2b1710;
 
-  --display: 'Kelly Slab', Georgia, serif;
+  --display: 'Dela Gothic One', 'Arial Black', sans-serif;
   --text: 'Golos Text', system-ui, sans-serif;
 
   --s1: 0.25rem;
@@ -32,14 +32,15 @@
   --s8: 4.5rem;
   --s9: 7rem;
 
-  --radius: 10px;
+  --radius: 18px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow: 0 2px 4px rgb(10 14 30 / 0.25), 0 10px 24px -8px rgb(10 14 30 / 0.45);
-  --shadow-lift: 0 4px 8px rgb(10 14 30 / 0.28), 0 18px 36px -10px rgb(10 14 30 / 0.55);
-  --page: min(1240px, 100% - 2 * clamp(1rem, 4vw, 2.5rem));
+  --shadow: 0 2px 4px rgb(12 30 18 / 0.18), 0 10px 24px -8px rgb(12 30 18 / 0.4);
+  --shadow-lift: 0 4px 8px rgb(12 30 18 / 0.2), 0 24px 48px -14px rgb(12 30 18 / 0.5);
+  --page: min(1320px, 100% - 2 * clamp(1rem, 4vw, 2.5rem));
+  --bar: 88px;
 
   color-scheme: dark;
-  scrollbar-color: var(--gold) var(--ultra);
+  scrollbar-color: var(--ochre) var(--glaze);
 }
 
 *,
@@ -56,16 +57,17 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--ultra);
-  color: var(--paper);
+  background: var(--glaze);
+  color: var(--engobe);
   font: 400 1rem/1.55 var(--text);
-  caret-color: var(--carmine);
+  caret-color: var(--ochre);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--ochre);
+  color: var(--umber);
 }
 
 img {
@@ -78,8 +80,8 @@ h2,
 h3 {
   font-family: var(--display);
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   margin: 0;
 }
@@ -104,14 +106,13 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--ochre);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-.paper :focus-visible,
-.label :focus-visible {
-  outline-color: var(--ultra);
+.paper :focus-visible {
+  outline-color: var(--glaze);
 }
 
 .num {
@@ -132,100 +133,107 @@ textarea {
   white-space: nowrap;
 }
 
-/* Printed stock: the inside of a label. */
 .paper {
-  background: var(--paper);
-  color: var(--ink);
-  scrollbar-color: var(--ultra) var(--paper);
+  color-scheme: light;
+  background: var(--engobe);
+  color: var(--umber);
+  border-radius: var(--radius);
+  caret-color: var(--beet);
+  scrollbar-color: var(--glaze) var(--engobe);
 }
 
 .paper ::selection {
-  background: var(--ultra);
-  color: var(--paper);
+  background: var(--glaze);
+  color: var(--engobe);
 }
 
-/* Double gold rule, the box-lid frame. */
-.rule-frame {
-  box-shadow:
-    inset 0 0 0 2px var(--gold),
-    inset 0 0 0 7px var(--ultra),
-    inset 0 0 0 8px var(--gold);
-}
-
-/* Enamel sign plates */
-.plate {
-  --plate-bg: var(--carmine);
-  --plate-fg: var(--paper);
-  --plate-line: rgb(244 238 226 / 0.55);
+/* Glazed buttons: hover pours the second glaze up from the bottom. */
+.btn {
+  --btn-bg: var(--ochre);
+  --btn-fg: var(--umber);
+  --btn-pour: var(--engobe);
+  --btn-pour-fg: var(--umber);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--s2);
-  min-height: 48px;
-  padding: 0.7rem 1.4rem;
+  min-height: 52px;
+  padding: 0.8rem 1.7rem;
   border: 0;
-  border-radius: var(--radius);
-  background: var(--plate-bg);
-  color: var(--plate-fg);
-  box-shadow: inset 0 0 0 3px var(--plate-bg), inset 0 0 0 4px var(--plate-line), var(--shadow);
-  font: 600 0.95rem/1 var(--text);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: 600 1rem/1.1 var(--text);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.2s;
+  transition: color 0.25s, box-shadow 0.25s;
 }
 
-.plate:hover {
-  transform: translateY(-2px);
-  box-shadow: inset 0 0 0 3px var(--plate-bg), inset 0 0 0 4px var(--plate-line), var(--shadow-lift);
+.btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -10%;
+  width: 120%;
+  top: 100%;
+  height: 220%;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  background: var(--btn-pour);
+  transition: transform 0.55s var(--ease-out);
 }
 
-.plate:active {
-  transform: translateY(0);
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    color: var(--btn-pour-fg);
+  }
+  .btn:hover:not(:disabled)::before {
+    transform: translateY(-75%);
+  }
 }
 
-.plate:disabled,
-.plate[aria-disabled='true'] {
+.btn:active:not(:disabled) {
+  scale: 0.97;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
   opacity: 0.5;
   cursor: not-allowed;
-  transform: none;
 }
 
-.plate--outline {
-  --plate-bg: transparent;
-  --plate-fg: var(--gold);
-  --plate-line: var(--gold);
-  box-shadow: inset 0 0 0 1px var(--gold);
+.paper .btn {
+  --btn-bg: var(--beet);
+  --btn-fg: var(--engobe);
+  --btn-pour: var(--ochre);
 }
 
-.plate--outline:hover {
-  box-shadow: inset 0 0 0 1px var(--gold), var(--shadow);
-  background: rgb(233 185 73 / 0.08);
+.btn--outline,
+.paper .btn--outline {
+  --btn-bg: transparent;
+  --btn-fg: currentColor;
+  --btn-pour: var(--ochre);
+  box-shadow: inset 0 0 0 2px currentColor;
 }
 
-.paper .plate--outline,
-.label .plate--outline {
-  --plate-fg: var(--ultra);
-  box-shadow: inset 0 0 0 1px var(--ultra);
+.btn--outline:hover {
+  box-shadow: inset 0 0 0 2px var(--ochre);
 }
 
-.plate--gold {
-  --plate-bg: var(--gold);
-  --plate-fg: var(--ink);
-  --plate-line: rgb(26 20 20 / 0.35);
+.btn--glaze,
+.paper .btn--glaze {
+  --btn-bg: var(--glaze);
+  --btn-fg: var(--engobe);
+  --btn-pour: var(--ochre);
 }
 
-.plate--ultra {
-  --plate-bg: var(--ultra);
-  --plate-fg: var(--paper);
-  --plate-line: rgb(233 185 73 / 0.7);
-}
-
-.plate--small {
-  min-height: 40px;
-  padding: 0.5rem 0.9rem;
-  font-size: 0.8rem;
+.btn--small {
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.9rem;
 }
 
 /* Forms printed on paper */
@@ -237,38 +245,36 @@ textarea {
 .field__label {
   font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 
 .input {
   width: 100%;
   min-height: 48px;
   padding: 0.65rem 0.85rem;
-  border: 1px solid rgb(22 40 92 / 0.45);
-  border-radius: 6px;
+  border: 1.5px solid rgb(17 67 42 / 0.45);
+  border-radius: 12px;
   background: #fffdf8;
-  color: var(--ink);
+  color: var(--umber);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .input::placeholder {
-  color: rgb(22 40 92 / 0.65);
+  color: rgb(17 67 42 / 0.65);
 }
 
 .input:hover {
-  border-color: var(--ultra);
+  border-color: var(--glaze);
 }
 
 .input:focus {
   outline: none;
-  border-color: var(--ultra);
-  box-shadow: 0 0 0 3px rgb(233 185 73 / 0.6);
+  border-color: var(--glaze);
+  box-shadow: 0 0 0 3px rgb(242 177 52 / 0.6);
 }
 
 .input[aria-invalid='true'] {
-  border-color: var(--carmine);
+  border-color: var(--beet);
 }
 
 textarea.input {
@@ -277,45 +283,36 @@ textarea.input {
 }
 
 .field__error {
-  color: var(--carmine);
+  color: var(--beet);
   font-size: 0.85rem;
   font-weight: 500;
 }
 
 .notice {
   padding: var(--s3) var(--s4);
-  border-radius: 6px;
+  border-radius: 12px;
   border: 1px solid currentColor;
   font-weight: 500;
 }
 
 .notice--error {
-  color: var(--carmine);
-  background: rgb(179 32 42 / 0.06);
+  color: var(--beet);
+  background: rgb(158 27 50 / 0.06);
 }
 
 .section-title {
   font-size: clamp(2rem, 4.5vw, 3.25rem);
-  color: var(--gold);
-  text-transform: uppercase;
+  color: var(--ochre);
 }
 
 .paper .section-title {
-  color: var(--ultra);
+  color: var(--glaze);
 }
 
-/* Stripe band printed at the twisted ends of a wrapper. */
-.stripes {
-  height: 10px;
-  background: repeating-linear-gradient(90deg, var(--gold) 0 8px, var(--ultra) 8px 16px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+.calm *,
+.calm *::before,
+.calm *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }

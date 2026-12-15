@@ -23,7 +23,7 @@ const uploading = ref(false)
 const isNew = computed(() => route.params.id === 'new')
 
 const blank = () => ({
-  category_id: null, slug: '', sku: '', name: { lv: '', ru: '', en: '' }, description: { lv: '', ru: '', en: '' },
+  category_id: null, slug: '', sku: '', name: { uk: '', en: '' }, description: { uk: '', en: '' },
   price: '', weight_g: '', allergens: [], is_vegetarian: false, is_available: true, is_featured: false, sort_order: 0
 })
 const form = reactive(blank())
@@ -51,7 +51,7 @@ watch(() => route.params.id, load, { immediate: true })
 
 function slugify() {
   if (form.slug) return
-  form.slug = (form.name.en || form.name.lv).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  form.slug = form.name.en.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
 
 async function save() {
@@ -102,7 +102,7 @@ async function removeImage(img) {
 <template>
   <div class="a-head">
     <h1>{{ isNew ? t('admin.dishes.new') : tr(form.name, locale) || t('admin.dishes.title') }}</h1>
-    <RouterLink class="plate plate--outline plate--small" :to="{ name: 'admin-dishes', params: { locale } }">{{ t('common.back') }}</RouterLink>
+    <RouterLink class="btn btn--outline btn--small" :to="{ name: 'admin-dishes', params: { locale } }">{{ t('common.back') }}</RouterLink>
   </div>
   <StateBlock v-if="state !== 'ready'" :state="state" @retry="load" />
   <form v-else class="layout" @submit.prevent="save">
@@ -140,7 +140,7 @@ async function removeImage(img) {
         <label class="a-check"><input v-model="form.is_available" type="checkbox" />{{ t('admin.dishes.available') }}</label>
         <label class="a-check"><input v-model="form.is_featured" type="checkbox" />{{ t('admin.dishes.featured') }}</label>
         <label class="a-check"><input v-model="form.is_vegetarian" type="checkbox" />{{ t('admin.dishes.vegetarian') }}</label>
-        <button class="plate plate--ultra" type="submit" :disabled="saving">{{ saving ? t('common.saving') : t('common.save') }}</button>
+        <button class="btn btn--glaze" type="submit" :disabled="saving">{{ saving ? t('common.saving') : t('common.save') }}</button>
         <p class="a-msg" role="status">{{ notice }}</p>
         <p v-if="error" class="a-err" role="alert">{{ error }}</p>
       </div>
@@ -155,7 +155,7 @@ async function removeImage(img) {
               <button class="a-icon danger" type="button" :aria-label="t('admin.dishes.deleteImage')" @click="removeImage(img)"><AppIcon name="trash" :size="18" /></button>
             </li>
           </ul>
-          <label class="plate plate--outline plate--small upload">
+          <label class="btn btn--outline btn--small upload">
             <AppIcon name="image" :size="16" />{{ uploading ? t('admin.dishes.uploading') : t('admin.dishes.upload') }}
             <input class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" :disabled="uploading" @change="upload" />
           </label>
@@ -209,19 +209,19 @@ async function removeImage(img) {
   position: absolute;
   top: 4px;
   right: 4px;
-  background: var(--paper);
+  background: var(--engobe);
 }
 .upload {
   cursor: pointer;
 }
 .upload:focus-within {
-  outline: 2px solid var(--ultra);
+  outline: 2px solid var(--glaze);
   outline-offset: 3px;
 }
 .hint {
   margin-top: var(--s2);
   font-size: 0.85rem;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 @media (max-width: 1000px) {
   .layout {

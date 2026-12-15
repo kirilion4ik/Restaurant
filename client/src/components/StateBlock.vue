@@ -1,17 +1,17 @@
 <script setup>
+import PlateArt from '../plate/PlateArt.vue'
+
 defineProps({ state: { type: String, required: true }, message: String })
 defineEmits(['retry'])
 </script>
 
 <template>
-  <div class="state" :class="`state--${state}`" :role="state === 'error' ? 'alert' : 'status'">
-    <template v-if="state === 'loading'">
-      <span class="state__wrapper" aria-hidden="true"><span /></span>
-      <span>{{ message || $t('state.loading') }}</span>
-    </template>
+  <div class="state" :role="state === 'error' ? 'alert' : 'status'">
+    <PlateArt class="state__plate" :class="{ 'state__plate--spin': state === 'loading' }" :dish="{ id: 3, slug: '' }" />
+    <span v-if="state === 'loading'">{{ message || $t('state.loading') }}</span>
     <template v-else-if="state === 'error'">
       <p>{{ message || $t('state.error') }}</p>
-      <button class="plate plate--small plate--gold" type="button" @click="$emit('retry')">{{ $t('state.retry') }}</button>
+      <button class="btn btn--small" type="button" @click="$emit('retry')">{{ $t('state.retry') }}</button>
     </template>
     <template v-else>
       <p>{{ message || $t('state.empty') }}</p>
@@ -29,23 +29,13 @@ defineEmits(['retry'])
   text-align: center;
   font-weight: 500;
 }
-.state__wrapper {
-  width: 64px;
-  height: 22px;
-  border-radius: 4px;
-  background: repeating-linear-gradient(90deg, var(--gold) 0 8px, transparent 8px 16px);
-  overflow: hidden;
-  position: relative;
-  box-shadow: inset 0 0 0 1px var(--gold);
+.state__plate {
+  width: 110px;
 }
-.state__wrapper span {
-  position: absolute;
-  inset: 0;
-  background: var(--ultra);
-  animation: unwrap 1.1s var(--ease-out) infinite;
+.state__plate--spin {
+  animation: spin 1.6s linear infinite;
 }
-@keyframes unwrap {
-  from { transform: translateX(0); }
-  to { transform: translateX(101%); }
+@keyframes spin {
+  to { rotate: 360deg; }
 }
 </style>

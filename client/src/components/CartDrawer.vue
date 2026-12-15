@@ -7,6 +7,7 @@ import { toCents } from '../api.js'
 import { money, tr } from '../i18n.js'
 import { cart, subtotalCents, setQuantity, removeFromCart } from '../store/cart.js'
 import AppIcon from './AppIcon.vue'
+import PlateArt from '../plate/PlateArt.vue'
 import QtyStepper from './QtyStepper.vue'
 
 const { locale, t } = useI18n()
@@ -40,11 +41,11 @@ watch(() => cart.open, async (open) => {
           <AppIcon name="close" />
         </button>
       </div>
-      <div class="stripes" aria-hidden="true" />
 
       <p v-if="!cart.items.length" class="drawer__empty">{{ t('cart.empty') }}</p>
       <ul v-else class="drawer__list">
         <li v-for="item in cart.items" :key="item.id" :class="{ fresh: item.id === cart.lastAdded }">
+          <PlateArt class="drawer__plate" :dish="{ ...item, images: item.image ? [{ url: item.image }] : [] }" />
           <div>
             <RouterLink class="drawer__name" :to="{ name: 'dish', params: { locale, slug: item.slug } }">{{ tr(item.name, locale) }}</RouterLink>
             <span class="num drawer__unit">{{ money(toCents(item.price), locale) }}</span>
@@ -61,8 +62,8 @@ watch(() => cart.open, async (open) => {
           <span>{{ t('cart.subtotal') }}</span>
           <strong class="num">{{ money(subtotalCents, locale) }}</strong>
         </p>
-        <RouterLink class="plate" :to="{ name: 'checkout', params: { locale } }">{{ t('cart.checkout') }}</RouterLink>
-        <RouterLink class="plate plate--outline" :to="{ name: 'cart', params: { locale } }">{{ t('cart.open') }}</RouterLink>
+        <RouterLink class="btn" :to="{ name: 'checkout', params: { locale } }">{{ t('cart.checkout') }}</RouterLink>
+        <RouterLink class="btn btn--outline" :to="{ name: 'cart', params: { locale } }">{{ t('cart.open') }}</RouterLink>
       </div>
     </aside>
   </div>
@@ -72,7 +73,7 @@ watch(() => cart.open, async (open) => {
 .drawer {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 50;
   pointer-events: none;
 }
 .drawer.open {
@@ -81,14 +82,14 @@ watch(() => cart.open, async (open) => {
 .drawer__scrim {
   position: absolute;
   inset: 0;
-  background: rgb(10 14 30 / 0.55);
+  background: rgb(12 30 18 / 0.55);
   opacity: 0;
   transition: opacity 0.35s var(--ease-out);
 }
 .open .drawer__scrim {
   opacity: 1;
 }
-/* The compact cart plate unfolds into the full order sheet. */
+/* The cart button opens up into the full order sheet. */
 .drawer__panel {
   position: absolute;
   top: 0;
@@ -99,14 +100,15 @@ watch(() => cart.open, async (open) => {
   flex-direction: column;
   outline: none;
   box-shadow: var(--shadow-lift);
-  clip-path: inset(0 0 calc(100% - 68px) calc(100% - 120px) round var(--radius));
+  border-radius: 0;
+  clip-path: circle(0 at calc(100% - 90px) 46px);
   visibility: hidden;
-  transition: clip-path 0.55s var(--ease-out), visibility 0s 0.55s;
+  transition: clip-path 0.8s var(--ease-out), visibility 0s 0.8s;
 }
 .open .drawer__panel {
-  clip-path: inset(0 0 0 0 round 0);
+  clip-path: circle(160vmax at calc(100% - 90px) 46px);
   visibility: visible;
-  transition: clip-path 0.55s var(--ease-out);
+  transition: clip-path 0.8s var(--ease-out);
 }
 .drawer__head {
   display: flex;
@@ -116,8 +118,7 @@ watch(() => cart.open, async (open) => {
 }
 .drawer__head h2 {
   font-size: 1.8rem;
-  text-transform: uppercase;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .drawer__close,
 .drawer__remove {
@@ -127,13 +128,13 @@ watch(() => cart.open, async (open) => {
   height: 44px;
   border: 0;
   background: none;
-  border-radius: 8px;
+  border-radius: 50%;
   cursor: pointer;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .drawer__close:hover,
 .drawer__remove:hover {
-  background: rgb(22 40 92 / 0.08);
+  background: rgb(17 67 42 / 0.08);
 }
 .drawer__empty {
   padding: var(--s6) var(--s5);
@@ -147,17 +148,20 @@ watch(() => cart.open, async (open) => {
 }
 .drawer__list li {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 56px 1fr auto auto;
   align-items: center;
   gap: var(--s3);
   padding-block: var(--s4);
-  border-bottom: 1px dashed rgb(22 40 92 / 0.4);
+  border-bottom: 1px solid rgb(17 67 42 / 0.4);
 }
 .drawer__list li.fresh {
   animation: fresh 1.2s var(--ease-out);
 }
 @keyframes fresh {
-  from { background: rgb(233 185 73 / 0.35); }
+  from { background: rgb(242 177 52 / 0.35); }
+}
+.drawer__plate {
+  font-size: 0.3rem;
 }
 .drawer__name {
   display: block;
@@ -170,13 +174,13 @@ watch(() => cart.open, async (open) => {
 }
 .drawer__unit {
   font-size: 0.85rem;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .drawer__foot {
   display: grid;
   gap: var(--s3);
   padding: var(--s5);
-  border-top: 2px solid var(--ultra);
+  border-top: 2px solid var(--glaze);
 }
 .drawer__total {
   display: flex;
@@ -187,7 +191,7 @@ watch(() => cart.open, async (open) => {
 .drawer__total strong {
   font-family: var(--display);
   font-weight: 400;
-  font-size: 1.8rem;
-  color: var(--ultra);
+  font-size: 1.6rem;
+  color: var(--glaze);
 }
 </style>

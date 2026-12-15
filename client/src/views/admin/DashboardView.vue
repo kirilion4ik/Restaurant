@@ -77,12 +77,12 @@ onMounted(load)
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   margin: 0 0 var(--s6);
-  border-top: 2px solid var(--ultra);
-  border-bottom: 2px solid var(--ultra);
+  border-top: 2px solid var(--glaze);
+  border-bottom: 2px solid var(--glaze);
 }
 .ledger div {
   padding: var(--s4);
-  border-right: 1px solid rgb(22 40 92 / 0.25);
+  border-right: 1px solid rgb(17 67 42 / 0.25);
 }
 .ledger div:last-child {
   border-right: 0;
@@ -90,13 +90,13 @@ onMounted(load)
 .ledger dt {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .ledger dd {
   margin: var(--s1) 0 0;
   font-family: var(--display);
   font-size: 2rem;
-  color: var(--ink);
+  color: var(--umber);
 }
 .ledger dd a {
   color: inherit;
@@ -115,10 +115,10 @@ onMounted(load)
 }
 .popular li span {
   float: right;
-  color: var(--ultra);
+  color: var(--glaze);
 }
 .popular a {
-  color: var(--ultra);
+  color: var(--glaze);
   font-weight: 600;
 }
 @media (max-width: 1100px) {
