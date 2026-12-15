@@ -1,7 +1,7 @@
 {
   "brand": {
-    "name": "Liepa",
-    "tagline": "Latvian kitchen in Riga",
+    "name": "Polumysok",
+    "tagline": "Ukrainian kitchen in Kyiv",
     "demoNotice": "Demo site: the restaurant, menu and prices are fictional."
   },
   "nav": {
@@ -42,7 +42,7 @@
     "empty": "Nothing here yet."
   },
   "seo": {
-    "description": "Liepa: a Latvian kitchen in Riga. Order food for pickup or delivery, or book a table online.",
+    "description": "Polumysok: a Ukrainian kitchen in Kyiv. Order food for pickup or delivery, or book a table online.",
     "home": "",
     "menu": "Menu",
     "search": "Search",
@@ -70,16 +70,21 @@
     "dishCount": "no dishes | {n} dish | {n} dishes",
     "featured": "Recommended today",
     "fullMenu": "Full menu",
+    "scrollHint": "Scroll: the plate flips to the next dish",
+    "toDish": "Show {name}",
     "howTitle": "How it works",
     "how": {
       "order": { "title": "Choose", "text": "Add dishes to the cart straight from the menu." },
-      "delivery": { "title": "Collect", "text": "Pick up at the restaurant or have a courier bring it in Riga." },
+      "delivery": { "title": "Collect", "text": "Pick up at the restaurant or have a courier bring it in Kyiv." },
       "reserve": { "title": "Book", "text": "Pick a date, time and party size, and we confirm the table." },
       "allergens": { "title": "Know what's in it", "text": "Every dish lists its portion and allergens." }
     },
     "aboutMore": "More about us",
-    "gallery": "Our dishes",
     "visit": "Come and visit"
+  },
+  "motion": {
+    "on": "Turn animation on",
+    "off": "Turn animation off"
   },
   "contacts": {
     "title": "Contacts",
@@ -100,12 +105,14 @@
     "vegetarian": "Vegetarian",
     "sku": "Code",
     "weight": "Portion",
+    "grams": "{n} g",
     "allergens": "Allergens",
     "noAllergens": "No allergens listed",
     "related": "From the same section",
     "quantity": "Quantity",
     "backToMenu": "Back to menu",
-    "notFound": "This dish was not found. It may have been taken off the menu."
+    "notFound": "This dish was not found. It may have been taken off the menu.",
+    "spin": "You can spin the plate"
   },
   "allergens": {
     "gluten": "Gluten",
@@ -200,7 +207,7 @@
   "fields": {
     "required": "Fill in this field.",
     "email": "Enter a valid email address.",
-    "phone": "Enter a phone number, for example +371 20000000.",
+    "phone": "Enter a phone number, for example +380 44 000 00 00.",
     "password": "The password needs at least 8 characters.",
     "invalid": "Check this field."
   },
@@ -246,7 +253,7 @@
   },
   "about": {
     "title": "About",
-    "demo": "This is a demo page. Add the restaurant's story and photos in the admin panel."
+    "demo": "This is a demo page. Add the restaurant's story in the admin panel."
   },
   "faq": {
     "title": "FAQ",
@@ -265,7 +272,7 @@
       "title": "Delivery and payment",
       "sections": [
         { "h": "Pickup", "p": "Collect your order at the restaurant during opening hours. We will let you know when it is ready." },
-        { "h": "Courier delivery", "p": "We deliver within Riga. The delivery price and minimum order are shown at checkout and may change." },
+        { "h": "Courier delivery", "p": "We deliver within Kyiv. The delivery price and minimum order are shown at checkout and may change." },
         { "h": "Payment", "p": "For now you pay on receipt, by card or in cash. Online payment will be added later." }
       ]
     },
@@ -284,14 +291,14 @@
         { "h": "Why", "p": "To fulfil your order or booking and contact you about it. We do not sell data or share it with third parties for marketing." },
         { "h": "How long", "p": "Order data is kept as long as accounting law requires. You can ask for your account to be deleted at any time." },
         { "h": "Cookies", "p": "We use only the necessary cookie that keeps you signed in, and browser storage to keep your cart." },
-        { "h": "Your rights", "p": "Under GDPR you can request access to, correction or deletion of your data. Email us at the address on the contacts page." }
+        { "h": "Your rights", "p": "Under Ukraine’s personal data protection law you can request access to, correction or deletion of your data. Email us at the address on the contacts page." }
       ]
     },
     "terms": {
       "title": "Terms of use",
       "sections": [
         { "h": "Orders", "p": "An order is binding once the restaurant confirms it. We may contact you if a dish is unavailable." },
-        { "h": "Prices", "p": "Prices are in euros as shown on the menu at the time of ordering. Delivery is charged separately." },
+        { "h": "Prices", "p": "Prices are in hryvnias as shown on the menu at the time of ordering. Delivery is charged separately." },
         { "h": "Bookings", "p": "A booking is valid once confirmed. If you cannot come, please let us know." },
         { "h": "Accounts", "p": "You are responsible for keeping your password safe. We may block an account that is misused." }
       ]
@@ -359,8 +366,7 @@
     "info": "Information"
   },
   "lang": {
-    "lv": "Latvian",
-    "ru": "Russian",
+    "uk": "Ukrainian",
     "en": "English"
   },
   "admin": {
@@ -394,7 +400,7 @@
       "name": "Name",
       "description": "Description",
       "category": "Section",
-      "price": "Price, €",
+      "price": "Price, ₴",
       "available": "Available",
       "featured": "Recommended on home page",
       "vegetarian": "Vegetarian",
@@ -494,8 +500,8 @@
       "delivery": "Delivery methods",
       "payment": "Payment methods",
       "name": "Name",
-      "price": "Price, €",
-      "minOrder": "Minimum, €",
+      "price": "Price, ₴",
+      "minOrder": "Minimum, ₴",
       "active": "Active",
       "integration": "Needs a payment provider integration. Until one is connected this method cannot be switched on."
     },
