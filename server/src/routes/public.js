@@ -33,8 +33,8 @@ publicRoutes.get('/dishes', async (req, res) => {
   if (typeof req.query.q === 'string' && req.query.q.trim()) {
     params.push(`%${req.query.q.trim().slice(0, 80).replace(/[%_\\]/g, '\\$&')}%`)
     const p = `$${params.length}`
-    where.push(`(d.name_lv ILIKE ${p} OR d.name_ru ILIKE ${p} OR d.name_en ILIKE ${p}
-              OR d.description_lv ILIKE ${p} OR d.description_ru ILIKE ${p} OR d.description_en ILIKE ${p} OR d.sku ILIKE ${p})`)
+    where.push(`(d.name_uk ILIKE ${p} OR d.name_en ILIKE ${p}
+              OR d.description_uk ILIKE ${p} OR d.description_en ILIKE ${p} OR d.sku ILIKE ${p})`)
   }
   if (req.query.featured === '1') where.push('d.is_featured AND d.is_available')
   if (req.query.vegetarian === '1') where.push('d.is_vegetarian')

@@ -1,5 +1,5 @@
 {
-  "name": "liepa",
+  "name": "polumysok",
   "private": true,
   "scripts": {
     "setup": "npm --prefix server install && npm --prefix client install && npm --prefix server run seed",

@@ -4,7 +4,7 @@ import { db } from './db.js'
 
 const scrypt = promisify(scryptCb)
 const SESSION_DAYS = 30
-export const COOKIE = 'liepa_session'
+export const COOKIE = 'polumysok_session'
 
 export async function hashPassword(password) {
   const salt = randomBytes(16)

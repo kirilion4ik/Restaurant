@@ -1,5 +1,5 @@
 {
-  "name": "liepa-server",
+  "name": "polumysok-server",
   "version": "1.0.0",
   "scripts": {
     "dev": "node --watch --env-file-if-exists=../.env src/index.js",

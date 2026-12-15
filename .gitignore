@@ -9,3 +9,4 @@ server/uploads/*
 *.log
 .impeccable/decision.json
 .impeccable/review/
+.playwright-mcp/
